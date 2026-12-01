@@ -1,0 +1,241 @@
+{
+  "version": "2027.2-liquid-galaxy",
+  "exportedAt": "2026-12-01T12:56:06.539Z",
+  "hours": {
+    "en": 0,
+    "vact": 0,
+    "thpt": 0,
+    "review": 0
+  },
+  "tasks": [
+    {
+      "id": "en-1",
+      "cat": "en",
+      "label": "Ca 1 tối Thứ Ba (21:20–22:30): Xây gốc ngữ pháp + 30 từ vựng + 20 câu đọc hiểu (Empire English)",
+      "due": "01/12 • Nhắc 21:20",
+      "done": false
+    },
+    {
+      "id": "vact-1",
+      "cat": "vact",
+      "label": "Ca 2 tối Thứ Ba (22:40–23:40): Kiểm tra 3 câu lý thuyết + bài tập Địa lí Ch.2 (TDKH)",
+      "due": "01/12 • Nhắc 22:40",
+      "done": false
+    },
+    {
+      "id": "thpt-tue",
+      "cat": "thpt",
+      "label": "Ca 3 đêm Thứ Ba (23:45–00:45): Ôn bài Toán học thêm + nhẩm 30 từ vựng Tiếng Anh",
+      "due": "01/12 • Nhắc 23:45",
+      "done": false
+    },
+    {
+      "id": "en-2",
+      "cat": "en",
+      "label": "Ca 1 tối Thứ Tư (19:00–21:00): Thì, bị động, mệnh đề quan hệ + đọc điền",
+      "due": "02/12",
+      "done": false
+    },
+    {
+      "id": "thpt-1",
+      "cat": "thpt",
+      "label": "Ca 2 tối Thứ Tư (21:15–23:15): Tự học sâu Toán (Empire 2027) & bẫy lý thuyết Hóa",
+      "due": "02/12",
+      "done": false
+    },
+    {
+      "id": "vact-wed",
+      "cat": "vact",
+      "label": "Ca 3 đêm Thứ Tư (23:25–00:45): Tiếng Việt (Empire_Vietnamese) & Tư duy khoa học",
+      "due": "02/12",
+      "done": false
+    },
+    {
+      "id": "en-thu",
+      "cat": "en",
+      "label": "Đêm Thứ Năm (21:30–22:45): Xây gốc ngữ pháp & 20 câu trắc nghiệm",
+      "due": "03/12",
+      "done": false
+    },
+    {
+      "id": "thpt-thu",
+      "cat": "thpt",
+      "label": "Đêm Thứ Năm (22:55–00:30): Hệ thống lại Lý & Hóa học thêm + ghi Sổ Lỗi Sai",
+      "due": "03/12",
+      "done": false
+    },
+    {
+      "id": "en-3",
+      "cat": "en",
+      "label": "Ca 1 tối Thứ Sáu (19:00–21:00): Bấm giờ 1 đề Tiếng Anh 40 câu & chữa kỹ lỗi sai",
+      "due": "04/12",
+      "done": false
+    },
+    {
+      "id": "vact-2",
+      "cat": "vact",
+      "label": "Ca 2 tối Thứ Sáu (21:15–23:15): Toán logic, Phân tích số liệu V-ACT & Vật lí",
+      "due": "04/12",
+      "done": false
+    },
+    {
+      "id": "thpt-fri",
+      "cat": "thpt",
+      "label": "Ca 3 đêm Thứ Sáu (23:25–00:45): Luyện tốc độ Hóa - Toán & nhẩm từ vựng",
+      "due": "04/12",
+      "done": false
+    },
+    {
+      "id": "thpt-2",
+      "cat": "thpt",
+      "label": "Sáng Thứ Bảy (08:30–10:00): Luyện trọn bộ 1 đề thi thử Toán 90 phút & ghi Sổ Lỗi Sai",
+      "due": "05/12 • Nhắc 08:30",
+      "done": false
+    },
+    {
+      "id": "en-4",
+      "cat": "en",
+      "label": "Chiều & Đêm Thứ Bảy (14:30–16:30 & 21:30–23:00): Ngữ pháp yếu + đọc hiểu khó + 30 câu V-ACT",
+      "due": "05/12",
+      "done": false
+    },
+    {
+      "id": "vact-sat",
+      "cat": "vact",
+      "label": "Ca đêm Thứ Bảy (23:00–00:45): Luyện đề tổng hợp V-ACT (Empire_BlackDragon_2027)",
+      "due": "05/12",
+      "done": false
+    },
+    {
+      "id": "thpt-3",
+      "cat": "thpt",
+      "label": "Sáng Chủ Nhật (09:30–11:00): Tổng kết Sổ Lỗi Sai & ôn lại toàn bộ dạng hay nhầm",
+      "due": "06/12 • Nhắc 09:30",
+      "done": false
+    }
+  ],
+  "exams": [
+    {
+      "id": "ex1",
+      "date": "28/11",
+      "type": "V-ACT",
+      "name": "Empire BlackDragon - Đề số 01",
+      "score": 920,
+      "max": 1200
+    },
+    {
+      "id": "ex2",
+      "date": "30/11",
+      "type": "THPTQG",
+      "name": "Đề Toán 90p - VDC Hàm số",
+      "score": 8.4,
+      "max": 10
+    }
+  ],
+  "enProgress": [
+    {
+      "date": "01/12",
+      "topic": "Thì & Chia động từ + Đọc hiểu 20 câu",
+      "vocab": 0,
+      "total": 0,
+      "correct": 0,
+      "note": "Chờ nhập sau ca 21:20"
+    },
+    {
+      "date": "02/12",
+      "topic": "Câu bị động & Mệnh đề quan hệ",
+      "vocab": 0,
+      "total": 0,
+      "correct": 0,
+      "note": "Dự kiến 30 câu + 15 từ"
+    },
+    {
+      "date": "03/12",
+      "topic": "Câu điều kiện & Đảo ngữ",
+      "vocab": 0,
+      "total": 0,
+      "correct": 0,
+      "note": "Dự kiến 25 câu + Collocations"
+    },
+    {
+      "date": "04/12",
+      "topic": "Cụm động từ (Phrasal Verbs)",
+      "vocab": 0,
+      "total": 0,
+      "correct": 0,
+      "note": "Dự kiến 20 từ + 30 câu"
+    },
+    {
+      "date": "05/12",
+      "topic": "Đề Tiếng Anh tổng hợp Empire",
+      "vocab": 0,
+      "total": 0,
+      "correct": 0,
+      "note": "50 câu / 60 phút"
+    },
+    {
+      "date": "06/12",
+      "topic": "Tổng kết Sổ lỗi sai Tiếng Anh tuần",
+      "vocab": 0,
+      "total": 0,
+      "correct": 0,
+      "note": "Ôn bẫy ngữ pháp & từ vựng"
+    }
+  ],
+  "errors": [
+    {
+      "id": "err1",
+      "cat": "en",
+      "mistake": "Nhầm \"since\" và \"for\" trong thì Hiện tại hoàn thành",
+      "fix": "Since + mốc thời gian (2024); For + khoảng thời gian (3 months).",
+      "resolved": false
+    },
+    {
+      "id": "err2",
+      "cat": "vact",
+      "mistake": "Địa lí Ch.2: Nhầm Tỉ số giới tính và Tỉ lệ giới tính",
+      "fix": "Tỉ số = (Nam/Nữ)×100; Tỉ lệ = (Nam/Tổng dân)×100 (%).",
+      "resolved": false
+    },
+    {
+      "id": "err3",
+      "cat": "thpt",
+      "mistake": "Toán VDC: Quên xét điều kiện tiệm cận đứng",
+      "fix": "Kiểm tra nghiệm mẫu không bị triệt tiêu bởi tử số.",
+      "resolved": false
+    }
+  ],
+  "activityLog": [
+    {
+      "time": "19:56",
+      "actor": "GitHub",
+      "text": "Đồng bộ cây thư mục nguyenbahuan25042009/Study-OS (2 file)"
+    },
+    {
+      "time": "19:52",
+      "actor": "GitHub",
+      "text": "Đồng bộ cây thư mục nguyenbahuan25042009/Study-OS (2 file)"
+    },
+    {
+      "time": "19:21",
+      "actor": "GitHub",
+      "text": "Đồng bộ cây thư mục nguyenbahuan25042009/Study-OS (2 file)"
+    },
+    {
+      "time": "19:21",
+      "actor": "GitHub",
+      "text": "Đồng bộ cây thư mục nguyenbahuan25042009/Study-OS (2 file)"
+    },
+    {
+      "time": "Hôm nay",
+      "actor": "Agent",
+      "text": "Đã đồng bộ 15 nhiệm vụ, 3 tab Sheets và 4 sổ Keep."
+    }
+  ],
+  "chatMessages": [
+    {
+      "role": "agent",
+      "text": "Chào Huân! Mình là Agent đồng hành Study OS 2027. Tối nay 21:20 có ca Tiếng Anh #1 — bạn muốn mình ghi nhận giờ học, thêm điểm hay hỏi thăm lịch học cứ nhắn tự nhiên nhé!"
+    }
+  ]
+}
