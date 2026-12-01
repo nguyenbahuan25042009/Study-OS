@@ -1,6 +1,6 @@
 {
   "version": "2027.2-liquid-galaxy",
-  "exportedAt": "2026-12-01T17:03:48.387Z",
+  "exportedAt": "2026-12-01T19:01:11.199Z",
   "hours": {
     "en": 0,
     "vact": 0,
@@ -184,6 +184,13 @@
   ],
   "errors": [
     {
+      "id": "err_1796151671183",
+      "cat": "en",
+      "mistake": "Quên chia động từ số ít ",
+      "fix": " Chủ ngữ ngôi 3 số ít thêm s/es",
+      "resolved": false
+    },
+    {
       "id": "err_1796143924572",
       "cat": "en",
       "mistake": "Quên chia động từ số ít ",
@@ -213,6 +220,31 @@
     }
   ],
   "activityLog": [
+    {
+      "time": "02:01",
+      "actor": "Keep Mirror",
+      "text": "Ghi lỗi sai mới (en)"
+    },
+    {
+      "time": "00:15",
+      "actor": "GitHub",
+      "text": "Đồng bộ cây thư mục nguyenbahuan25042009/Study-OS (3 file)"
+    },
+    {
+      "time": "00:14",
+      "actor": "GitHub",
+      "text": "Đồng bộ cây thư mục nguyenbahuan25042009/Study-OS (3 file)"
+    },
+    {
+      "time": "00:12",
+      "actor": "GitHub",
+      "text": "Đồng bộ cây thư mục nguyenbahuan25042009/Study-OS (3 file)"
+    },
+    {
+      "time": "00:03",
+      "actor": "GitHub",
+      "text": "Commit thành công: study_os_state.json"
+    },
     {
       "time": "00:03",
       "actor": "GitHub",
@@ -460,7 +492,31 @@
     },
     {
       "role": "agent",
-      "text": "Đang suy nghĩ..."
+      "text": "⚠️ Lỗi gọi Gemini API (HTTP 404). Bạn kiểm tra lại API Key hoặc tên Model trong nút **...** nhé."
+    },
+    {
+      "role": "user",
+      "text": "Ok sài ổn định chưa ta"
+    },
+    {
+      "role": "agent",
+      "text": "Google Gemini đang suy nghĩ..."
+    },
+    {
+      "role": "user",
+      "text": "Ok chx"
+    },
+    {
+      "role": "agent",
+      "text": "Google Gemini đang suy nghĩ..."
+    },
+    {
+      "role": "user",
+      "text": "Ghi lỗi sai Tiếng Anh: Quên chia động từ số ít | Chủ ngữ ngôi 3 số ít thêm s/es"
+    },
+    {
+      "role": "agent",
+      "text": "Đã lưu vào **[Ưu tiên #1] Sổ Lỗi Sai — Tiếng Anh**!"
     }
   ]
 }
