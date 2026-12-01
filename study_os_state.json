@@ -1,6 +1,6 @@
 {
   "version": "2027.2-liquid-galaxy",
-  "exportedAt": "2026-12-01T16:51:54.074Z",
+  "exportedAt": "2026-12-01T16:52:21.050Z",
   "hours": {
     "en": 0,
     "vact": 0,
@@ -184,6 +184,13 @@
   ],
   "errors": [
     {
+      "id": "err_1796143924572",
+      "cat": "en",
+      "mistake": "Quên chia động từ số ít ",
+      "fix": " Chủ ngữ ngôi 3 số ít thêm s/es",
+      "resolved": false
+    },
+    {
       "id": "err1",
       "cat": "en",
       "mistake": "Nhầm \"since\" và \"for\" trong thì Hiện tại hoàn thành",
@@ -206,6 +213,16 @@
     }
   ],
   "activityLog": [
+    {
+      "time": "23:52",
+      "actor": "GitHub",
+      "text": "Commit thành công: study_os_state.json"
+    },
+    {
+      "time": "23:52",
+      "actor": "Keep Mirror",
+      "text": "Ghi lỗi sai mới (en)"
+    },
     {
       "time": "23:51",
       "actor": "GitHub",
@@ -343,6 +360,22 @@
     {
       "role": "user",
       "text": "Tổng kết tiến độ hôm nay"
+    },
+    {
+      "role": "agent",
+      "text": "Hôm nay Huân chưa ghi nhận giờ học nào nhé:\n\n- **Anh:** 0/10,5 giờ  \n- **V-ACT:** 0/8,8 giờ  \n- **THPT:** 0/9 giờ  \n\nChưa sao, mình bắt đầu bằng một phiên ngắn cũng được—Huân muốn học môn nào trước?"
+    },
+    {
+      "role": "user",
+      "text": "Ghi lỗi sai Tiếng Anh: Quên chia động từ số ít | Chủ ngữ ngôi 3 số ít thêm s/es"
+    },
+    {
+      "role": "agent",
+      "text": "Đã lưu vào **[Ưu tiên #1] Sổ Lỗi Sai — Tiếng Anh**!"
+    },
+    {
+      "role": "user",
+      "text": "Tôi ms học đc 1 giờ toán"
     },
     {
       "role": "agent",
