@@ -1,6 +1,6 @@
 {
   "version": "2027.2-liquid-galaxy",
-  "exportedAt": "2026-12-01T16:53:41.079Z",
+  "exportedAt": "2026-12-01T17:03:48.387Z",
   "hours": {
     "en": 0,
     "vact": 0,
@@ -214,6 +214,16 @@
   ],
   "activityLog": [
     {
+      "time": "00:03",
+      "actor": "GitHub",
+      "text": "Đồng bộ cây thư mục nguyenbahuan25042009/Study-OS (3 file)"
+    },
+    {
+      "time": "23:53",
+      "actor": "GitHub",
+      "text": "Commit thành công: study_os_state.json"
+    },
+    {
       "time": "23:53",
       "actor": "GitHub",
       "text": "Commit thành công: study_os_state.json"
@@ -415,6 +425,38 @@
     {
       "role": "user",
       "text": "Hello"
+    },
+    {
+      "role": "agent",
+      "text": "Hello Huân! Hôm nay bạn muốn học môn nào hay cần mình giúp gì nè?"
+    },
+    {
+      "role": "user",
+      "text": "Bây h là mấy h rồi"
+    },
+    {
+      "role": "agent",
+      "text": "⚠️ Lỗi gọi Custom API (HTTP 401). Bạn kiểm tra lại Endpoint URL, API Key hoặc tên Model trong nút **...** nhé."
+    },
+    {
+      "role": "user",
+      "text": "Mấy h r"
+    },
+    {
+      "role": "agent",
+      "text": "⚠️ Lỗi gọi Custom API (HTTP 0). Bạn kiểm tra lại Endpoint URL, API Key hoặc tên Model trong nút **...** nhé."
+    },
+    {
+      "role": "user",
+      "text": "Mấy h rồi"
+    },
+    {
+      "role": "agent",
+      "text": "⚠️ Lỗi gọi Gemini API (HTTP 404). Bạn kiểm tra lại API Key hoặc tên Model trong nút **...** nhé."
+    },
+    {
+      "role": "user",
+      "text": "Mấy h rồi"
     },
     {
       "role": "agent",
