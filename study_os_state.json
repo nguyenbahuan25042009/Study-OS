@@ -1,6 +1,6 @@
 {
   "version": "2027.2-liquid-galaxy",
-  "exportedAt": "2026-12-01T19:01:11.199Z",
+  "exportedAt": "2026-12-01T19:01:15.490Z",
   "hours": {
     "en": 0,
     "vact": 0,
@@ -8,6 +8,13 @@
     "review": 0
   },
   "tasks": [
+    {
+      "id": "t_1796151675463",
+      "cat": "en",
+      "label": "Luyện 20 câu đọc hiểu Empire",
+      "due": "Hôm nay",
+      "done": false
+    },
     {
       "id": "en-1",
       "cat": "en",
@@ -220,6 +227,16 @@
     }
   ],
   "activityLog": [
+    {
+      "time": "02:01",
+      "actor": "Agent",
+      "text": "Thêm nhiệm vụ: Luyện 20 câu đọc hiểu Empire"
+    },
+    {
+      "time": "02:01",
+      "actor": "GitHub",
+      "text": "Commit thành công: study_os_state.json"
+    },
     {
       "time": "02:01",
       "actor": "Keep Mirror",
@@ -517,6 +534,14 @@
     {
       "role": "agent",
       "text": "Đã lưu vào **[Ưu tiên #1] Sổ Lỗi Sai — Tiếng Anh**!"
+    },
+    {
+      "role": "user",
+      "text": "Thêm việc: Luyện 20 câu đọc hiểu Empire"
+    },
+    {
+      "role": "agent",
+      "text": "Đã thêm nhiệm vụ **Luyện 20 câu đọc hiểu Empire** vào Google Tasks Mirror!"
     }
   ]
 }
