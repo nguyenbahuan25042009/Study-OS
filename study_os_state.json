@@ -1,6 +1,6 @@
 {
   "version": "2027.2-liquid-galaxy",
-  "exportedAt": "2026-12-01T13:05:26.937Z",
+  "exportedAt": "2026-12-01T16:50:10.127Z",
   "hours": {
     "en": 0,
     "vact": 0,
@@ -207,6 +207,16 @@
   ],
   "activityLog": [
     {
+      "time": "23:47",
+      "actor": "GitHub",
+      "text": "Đồng bộ cây thư mục nguyenbahuan25042009/Study-OS (3 file)"
+    },
+    {
+      "time": "23:31",
+      "actor": "Hệ thống",
+      "text": "Đã nạp dữ liệu đồng bộ JSON thành công"
+    },
+    {
       "time": "20:05",
       "actor": "Agent",
       "text": "Hỏi thăm Huân & nhắc chuẩn bị ca Tiếng Anh #1 (21:20)"
@@ -270,6 +280,30 @@
     {
       "role": "agent",
       "text": "Chào buổi tối Huân (20:05)! Hôm nay 01/12 hiện bạn đang ở 0h học và 0/15 nhiệm vụ tuần (01/12 – 06/12) hoàn thành. Còn hơn 1 tiếng nữa là tới ca Tiếng Anh #1 lúc 21:20–22:30 (Xây gốc ngữ pháp + 30 từ vựng + 20 câu đọc hiểu Empire English, nhớ tránh nhầm since/for nha!). Hôm nay sức khỏe và tinh thần Huân thế nào — tối nay chiến trọn 3 ca hay cần mình chia nhỏ phiên nhẹ hơn không?"
+    },
+    {
+      "role": "user",
+      "text": "Hello"
+    },
+    {
+      "role": "agent",
+      "text": "Chào Huân! Hôm nay em muốn học môn gì, hay cần anh giúp lên kế hoạch ôn tập?"
+    },
+    {
+      "role": "user",
+      "text": "Bạn là ai"
+    },
+    {
+      "role": "agent",
+      "text": "⚠️ Chưa kết nối được Cloud AI (HTTP 503). Bạn kiểm tra mạng hoặc bấm nút **...** góc trên để dán **Gemini API Key miễn phí** (ổn định 100%, không bị nghẽn) nhé!"
+    },
+    {
+      "role": "user",
+      "text": "Đc chưa"
+    },
+    {
+      "role": "agent",
+      "text": "Đang suy nghĩ..."
     }
   ]
 }
