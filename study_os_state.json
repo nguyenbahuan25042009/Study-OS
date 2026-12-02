@@ -228,6 +228,11 @@
   ],
   "activityLog": [
     {
+      "time": "08:08",
+      "actor": "Gemini Pro",
+      "text": "Đồng bộ bản tin Tuyển sinh HCMUT 2027 & gỡ popup Puter (OTA v3.1)"
+    },
+    {
       "time": "02:01",
       "actor": "Cập nhật",
       "text": "Đổi trạng thái nhiệm vụ thpt-tue"
@@ -573,6 +578,10 @@
     {
       "role": "agent",
       "text": "Google Gemini đang suy nghĩ..."
+    },
+    {
+      "role": "agent",
+      "text": "📢 [Gemini Pro • Cập nhật Tuyển sinh HCMUT 2027 (08:08 02/12)]: ĐH Bách khoa (ĐHQG TP.HCM) tiếp tục giữ Xét tuyển tổng hợp (V-ACT + Tốt nghiệp THPT + Học bạ + Thành tích, Toán x2) làm phương thức chủ đạo chiếm 95–99% tổng chỉ tiêu giai đoạn 2026–2027 (lưu ý: con số nâng ĐGNL lên 80% trong bài báo CafeF là của ĐH Công nghiệp TP.HCM - IUH, còn HCMUT giữ mức 95–99% xét tuyển tổng hợp). Điểm chuẩn tham chiếu 2026: Kỹ thuật Bán dẫn dẫn đầu toàn trường với 85.80/100; Nhóm Điện - Điện tử - Thiết kế Vi mạch đạt 84.29/100. Hôm nay Thứ Tư 02/12 bạn có 3 ca tự học từ 19:00, nhớ giữ nhịp Tiếng Anh #1 nhé!"
     }
   ]
 }
