@@ -1,6 +1,6 @@
 {
   "version": "2027.2-liquid-galaxy",
-  "exportedAt": "2026-12-01T19:01:15.490Z",
+  "exportedAt": "2026-12-02T00:52:38.218Z",
   "hours": {
     "en": 0,
     "vact": 0,
@@ -27,14 +27,14 @@
       "cat": "vact",
       "label": "Ca 2 tối Thứ Ba (22:40–23:40): Kiểm tra 3 câu lý thuyết + bài tập Địa lí Ch.2 (TDKH)",
       "due": "01/12 • Nhắc 22:40",
-      "done": false
+      "done": true
     },
     {
       "id": "thpt-tue",
       "cat": "thpt",
       "label": "Ca 3 đêm Thứ Ba (23:45–00:45): Ôn bài Toán học thêm + nhẩm 30 từ vựng Tiếng Anh",
       "due": "01/12 • Nhắc 23:45",
-      "done": false
+      "done": true
     },
     {
       "id": "en-2",
@@ -227,6 +227,21 @@
     }
   ],
   "activityLog": [
+    {
+      "time": "02:01",
+      "actor": "Cập nhật",
+      "text": "Đổi trạng thái nhiệm vụ thpt-tue"
+    },
+    {
+      "time": "02:01",
+      "actor": "Cập nhật",
+      "text": "Đổi trạng thái nhiệm vụ vact-1"
+    },
+    {
+      "time": "02:01",
+      "actor": "GitHub",
+      "text": "Commit thành công: study_os_state.json"
+    },
     {
       "time": "02:01",
       "actor": "Agent",
@@ -542,6 +557,22 @@
     {
       "role": "agent",
       "text": "Đã thêm nhiệm vụ **Luyện 20 câu đọc hiểu Empire** vào Google Tasks Mirror!"
+    },
+    {
+      "role": "user",
+      "text": "Còn gì nx k"
+    },
+    {
+      "role": "agent",
+      "text": "Google Gemini đang suy nghĩ..."
+    },
+    {
+      "role": "user",
+      "text": "Hello"
+    },
+    {
+      "role": "agent",
+      "text": "Google Gemini đang suy nghĩ..."
     }
   ]
 }
