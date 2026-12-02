@@ -198,10 +198,175 @@
     }
       .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
+
+    /* ==================== LANDSCAPE TABLET / DASHBOARD MODE (TABOR STUDY STYLE) ==================== */
+    #landscape-sidebar { display: none; }
+    #landscape-kpi-strip { display: none; }
+
+    @media (orientation: landscape) and (min-width: 640px) {
+      :root { --sb-w: 224px; }
+      body.sb-collapsed { --sb-w: 68px; }
+
+      body {
+        padding-bottom: 24px !important;
+      }
+
+      #bottom-dock-wrap { display: none !important; }
+
+      #landscape-sidebar {
+        display: flex !important;
+        flex-direction: column;
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: calc(var(--sb-w) + env(safe-area-inset-left, 0px));
+        padding-left: env(safe-area-inset-left, 0px);
+        z-index: 55;
+        background: rgba(255, 255, 255, 0.94);
+        border-right: 1px solid rgba(148, 163, 184, 0.25);
+        box-shadow: 4px 0 24px -12px rgba(15, 23, 42, 0.08);
+        transition: width 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      html.dark #landscape-sidebar {
+        background: rgba(22, 18, 16, 0.96);
+        border-right-color: rgba(255, 255, 255, 0.08);
+      }
+
+      body.sb-collapsed #landscape-sidebar .sb-label,
+      body.sb-collapsed #landscape-sidebar .sb-section-title,
+      body.sb-collapsed #landscape-sidebar .sb-search-wrap,
+      body.sb-collapsed #landscape-sidebar .sb-profile-text {
+        display: none !important;
+      }
+      body.sb-collapsed #landscape-sidebar .sb-nav-btn {
+        justify-content: center;
+        padding-left: 0;
+        padding-right: 0;
+      }
+
+      header.sticky {
+        margin-left: calc(var(--sb-w) + env(safe-area-inset-left, 0px));
+        padding-top: 10px !important;
+        padding-right: max(16px, env(safe-area-inset-right, 0px)) !important;
+        transition: margin-left 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      header.sticky .now-bar {
+        border-radius: 20px !important;
+        padding: 10px 16px !important;
+      }
+
+      main {
+        margin-left: calc(var(--sb-w) + env(safe-area-inset-left, 0px)) !important;
+        max-width: none !important;
+        padding: 10px max(18px, env(safe-area-inset-right, 0px)) 28px 18px !important;
+        transition: margin-left 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      /* Show Tabor-style 3-column KPI strip in Landscape Overview */
+      #landscape-kpi-strip {
+        display: grid !important;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      /* Compact hero in Landscape so KPI cards & charts are immediately visible */
+      #tab-overview .hero-v14-card {
+        padding: 18px 22px !important;
+      }
+
+      /* Multi-column landscape grids for high information density */
+      .landscape-grid-2 {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 16px !important;
+      }
+
+      /* Sidebar nav active state */
+      .sb-nav-btn.sb-active {
+        background: var(--accent-soft);
+        color: var(--accent-1) !important;
+        font-weight: 800;
+      }
+    }
   </style>
 </head>
 <body class="text-slate-900 dark:text-slate-100 selection:bg-orange-500/20" style="padding-bottom: calc(var(--safe-bottom) + 132px);">
   <div id="bg-mesh-layer"></div>
+  <!-- Landscape Left Sidebar (Tabor Study Dashboard Style — auto-activates on landscape!) -->
+  <aside id="landscape-sidebar" aria-label="Thanh điều hướng ngang">
+    <!-- Brand + Collapse Toggle -->
+    <div class="flex items-center justify-between gap-2 px-3.5 pt-3.5 pb-2.5 border-b border-slate-200/70 dark:border-slate-800">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-xl accent-grad text-white flex items-center justify-center shrink-0 shadow-sm">
+          <i data-lucide="sparkles" class="w-4 h-4"></i>
+        </div>
+        <div class="sb-label min-w-0">
+          <div class="text-sm font-extrabold text-slate-900 dark:text-white truncate">Study OS</div>
+          <div class="text-[10px] font-semibold text-slate-500 dark:text-slate-400 truncate">HCMUT 2027 • v4.0</div>
+        </div>
+      </div>
+      <button type="button" id="sb-collapse-btn" title="Thu gọn / Mở rộng sidebar" class="btn-spring w-8 h-8 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center text-slate-500 shrink-0">
+        <i data-lucide="panel-left" class="w-4 h-4"></i>
+      </button>
+    </div>
+
+    <!-- Quick Search -->
+    <div class="sb-search-wrap px-3 pt-2.5 pb-1">
+      <div class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-100/90 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700/70">
+        <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 shrink-0"></i>
+        <input id="sb-quick-search" type="text" placeholder="Tìm nhanh..." class="w-full min-w-0 bg-transparent text-xs text-slate-800 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none" />
+      </div>
+    </div>
+
+    <!-- Navigation Groups -->
+    <div class="flex-1 overflow-y-auto px-2.5 py-2 space-y-3 no-scrollbar">
+      <div>
+        <div class="sb-section-title px-2.5 pb-1 text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Chính</div>
+        <div class="space-y-1">
+          <button type="button" data-tab="overview" class="sb-nav-btn sb-active w-full px-3 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100/80 dark:hover:bg-slate-800/80 flex items-center gap-2.5 transition-colors">
+            <i data-lucide="layout-grid" class="w-4 h-4 shrink-0"></i><span class="sb-label truncate">Tổng quan</span>
+          </button>
+          <button type="button" data-tab="schedule" class="sb-nav-btn w-full px-3 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100/80 dark:hover:bg-slate-800/80 flex items-center gap-2.5 transition-colors">
+            <i data-lucide="calendar-clock" class="w-4 h-4 shrink-0"></i><span class="sb-label truncate">Lịch &amp; Timer</span>
+          </button>
+          <button type="button" data-tab="workspace" class="sb-nav-btn w-full px-3 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100/80 dark:hover:bg-slate-800/80 flex items-center gap-2.5 transition-colors">
+            <i data-lucide="layers" class="w-4 h-4 shrink-0"></i><span class="sb-label truncate">Workspace</span>
+          </button>
+          <button type="button" data-tab="agent" class="sb-nav-btn w-full px-3 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100/80 dark:hover:bg-slate-800/80 flex items-center gap-2.5 transition-colors">
+            <i data-lucide="bot" class="w-4 h-4 shrink-0"></i><span class="sb-label truncate">Study Agent</span>
+          </button>
+          <button type="button" data-tab="github" class="sb-nav-btn w-full px-3 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100/80 dark:hover:bg-slate-800/80 flex items-center gap-2.5 transition-colors">
+            <i data-lucide="git-branch" class="w-4 h-4 shrink-0"></i><span class="sb-label truncate">GitHub &amp; Sync</span>
+          </button>
+        </div>
+      </div>
+
+      <div>
+        <div class="sb-section-title px-2.5 pb-1 text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Hệ thống</div>
+        <div class="space-y-1">
+          <button type="button" id="sb-settings-btn" class="sb-nav-btn w-full px-3 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100/80 dark:hover:bg-slate-800/80 flex items-center gap-2.5 transition-colors">
+            <i data-lucide="sliders-horizontal" class="w-4 h-4 shrink-0"></i><span class="sb-label truncate">Cài đặt</span>
+          </button>
+          <button type="button" id="sb-theme-btn" class="sb-nav-btn w-full px-3 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100/80 dark:hover:bg-slate-800/80 flex items-center gap-2.5 transition-colors">
+            <i data-lucide="moon" class="w-4 h-4 shrink-0"></i><span class="sb-label truncate">Sáng / Tối</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom User Profile Card -->
+    <div class="p-2.5 border-t border-slate-200/70 dark:border-slate-800">
+      <div class="flex items-center gap-2.5 px-2 py-1.5 rounded-xl bg-slate-100/70 dark:bg-slate-800/60">
+        <div class="w-8 h-8 rounded-full accent-grad text-white text-xs font-extrabold flex items-center justify-center shrink-0">NH</div>
+        <div class="sb-profile-text min-w-0">
+          <div class="text-xs font-extrabold text-slate-900 dark:text-white truncate">Nguyễn Bá Huân</div>
+          <div class="text-[10px] text-slate-500 dark:text-slate-400 truncate">Bán dẫn • Vi mạch</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
 
   <!-- Toast Banner -->
   <div id="toast-container" class="fixed left-1/2 -translate-x-1/2 z-[100] pointer-events-none max-w-[92vw]" style="top: calc(var(--safe-top, 16px) + 74px);"></div>
@@ -259,7 +424,7 @@
           <span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-orange-500/15 text-orange-600 dark:text-orange-400 shrink-0">Đổi ▾</span>
         </button>
         <div class="flex items-center gap-1.5 shrink-0">
-          <span class="text-[10px] font-mono text-slate-400 pr-0.5">v3.5</span>
+          <span class="text-[10px] font-mono text-slate-400 pr-0.5">v4.0</span>
           <button type="button" id="agent-sync-now-btn" title="Đồng bộ tin nhắn mới" class="btn-spring w-8 h-8 rounded-full bg-slate-100/90 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700 flex items-center justify-center text-slate-700 dark:text-slate-200">
             <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
           </button>
@@ -291,7 +456,62 @@
   <main class="max-w-6xl mx-auto px-4 pt-4 space-y-6">
 
     <!-- ==================== TAB 0: TỔNG QUAN (NOW BRIEF) ==================== -->
-    <section id="tab-overview" class="tab-view space-y-6">
+    <section id="tab-overview" class="tab-view space-y-5">
+      <!-- Tabor-Style 3-Column Landscape KPI Strip (auto-shown in Landscape mode!) -->
+      <div id="landscape-kpi-strip">
+        <!-- Card 1: Donut Progress Ring -->
+        <div class="liquid-card rounded-[22px] p-4 flex items-center justify-between gap-3">
+          <div class="min-w-0 space-y-1">
+            <div class="text-xs font-semibold text-slate-500 dark:text-slate-400">Tiến độ tuần 01–06/12</div>
+            <div class="text-2xl font-extrabold text-slate-900 dark:text-white"><span id="ls-kpi-pct">0%</span></div>
+            <div class="text-[11px] font-bold text-emerald-600 dark:text-emerald-400">↗ Mục tiêu 29.8h/tuần</div>
+          </div>
+          <svg viewBox="0 0 64 64" class="w-16 h-16 shrink-0 -rotate-90">
+            <circle cx="32" cy="32" r="25" fill="none" stroke="rgba(148,163,184,0.22)" stroke-width="6.5"></circle>
+            <circle id="ls-kpi-ring" cx="32" cy="32" r="25" fill="none" stroke="var(--accent-1)" stroke-width="6.5" stroke-linecap="round" stroke-dasharray="157" stroke-dashoffset="157"></circle>
+          </svg>
+        </div>
+
+        <!-- Card 2: Total Study Hours + Equalizer Bars -->
+        <div class="liquid-card rounded-[22px] p-4 flex flex-col justify-between gap-2">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="text-xs font-semibold text-slate-500 dark:text-slate-400">Tổng giờ tự học</div>
+              <div class="text-2xl font-extrabold text-slate-900 dark:text-white"><span id="ls-kpi-hours">0.0h</span></div>
+            </div>
+            <span class="px-2 py-1 rounded-xl accent-soft-bg text-[11px] font-bold">Anh #1: <span id="ls-kpi-en">0h</span></span>
+          </div>
+          <div class="flex items-end gap-1.5 h-8 pt-1">
+            <span class="flex-1 rounded-full bg-orange-500/30 h-[45%]"></span>
+            <span class="flex-1 rounded-full bg-orange-500 h-[75%]"></span>
+            <span class="flex-1 rounded-full bg-orange-500/40 h-[55%]"></span>
+            <span class="flex-1 rounded-full bg-orange-500 h-[92%]"></span>
+            <span class="flex-1 rounded-full bg-orange-500/35 h-[60%]"></span>
+            <span class="flex-1 rounded-full bg-orange-500 h-[82%]"></span>
+            <span class="flex-1 rounded-full bg-orange-500/45 h-[50%]"></span>
+            <span class="flex-1 rounded-full bg-orange-500 h-[68%]"></span>
+          </div>
+        </div>
+
+        <!-- Card 3: Tasks & Error Notebook + Staggered Pill Bars -->
+        <div class="liquid-card rounded-[22px] p-4 flex flex-col justify-between gap-2">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="text-xs font-semibold text-slate-500 dark:text-slate-400">Nhiệm vụ &amp; Lỗi sai</div>
+              <div class="text-2xl font-extrabold text-slate-900 dark:text-white"><span id="ls-kpi-tasks">0/15</span></div>
+            </div>
+            <span class="px-2 py-1 rounded-xl bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 text-[11px] font-bold"><span id="ls-kpi-errors">3</span> lỗi mở</span>
+          </div>
+          <div class="flex items-center gap-1.5 h-8">
+            <span class="flex-1 rounded-full bg-emerald-500/80 h-5 translate-y-1"></span>
+            <span class="flex-1 rounded-full bg-teal-500 h-6 -translate-y-1"></span>
+            <span class="flex-1 rounded-full bg-emerald-500/60 h-4 translate-y-1"></span>
+            <span class="flex-1 rounded-full bg-teal-500 h-6 -translate-y-0.5"></span>
+            <span class="flex-1 rounded-full bg-emerald-500/75 h-5 translate-y-0.5"></span>
+            <span class="flex-1 rounded-full bg-teal-500 h-6 -translate-y-1"></span>
+          </div>
+        </div>
+      </div>
       <!-- Galaxy OS Now Brief × Dashboard V14 Vibrant Hero Card -->
       <div class="hero-v14-card rounded-squircle-lg p-6 sm:p-8 text-white relative overflow-hidden">
         <div class="pointer-events-none absolute -top-20 -right-16 w-72 h-72 rounded-full bg-white/15 blur-3xl"></div>
@@ -1052,7 +1272,7 @@
   </aside>
 
   <!-- Floating iOS Liquid Glass Bottom Dock with Animated Sliding Pill -->
-  <div class="fixed left-1/2 -translate-x-1/2 z-50 w-auto max-w-[96vw]" style="bottom: calc(var(--safe-bottom) + 14px);">
+  <div id="bottom-dock-wrap" class="fixed left-1/2 -translate-x-1/2 z-50 w-auto max-w-[96vw]" style="bottom: calc(var(--safe-bottom) + 14px);">
     <nav id="bottom-dock" aria-label="Điều hướng chính" class="liquid-dock relative rounded-full p-1.5 flex items-center gap-1">
       <div id="dock-indicator" class="absolute top-1.5 left-1.5 bottom-1.5 rounded-full pointer-events-none"></div>
 
@@ -1424,6 +1644,9 @@
       if (composer) composer.classList.toggle('hidden', tabName !== 'agent');
       const pinnedTop = document.getElementById('agent-pinned-topbar');
       if (pinnedTop) pinnedTop.classList.toggle('hidden', tabName !== 'agent');
+      document.querySelectorAll('.sb-nav-btn[data-tab]').forEach(sb => {
+        sb.classList.toggle('sb-active', sb.dataset.tab === tabName);
+      });
       if (tabName === 'agent') {
         setTimeout(() => { window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' }); }, 80);
       }
@@ -1496,6 +1719,20 @@
 
     // ==================== OVERVIEW & CHARTS ====================
     function renderOverview() {
+      const lsTotal = hours.en + hours.vact + hours.thpt + hours.review;
+      const lsPct = Math.min(100, Math.round((lsTotal / 29.8) * 100));
+      const lsPctEl = document.getElementById('ls-kpi-pct');
+      const lsRingEl = document.getElementById('ls-kpi-ring');
+      const lsHrsEl = document.getElementById('ls-kpi-hours');
+      const lsEnEl = document.getElementById('ls-kpi-en');
+      const lsTasksEl = document.getElementById('ls-kpi-tasks');
+      const lsErrEl = document.getElementById('ls-kpi-errors');
+      if (lsPctEl) lsPctEl.textContent = lsPct + '%';
+      if (lsRingEl) lsRingEl.setAttribute('stroke-dashoffset', String(Math.round(157 - (157 * lsPct) / 100)));
+      if (lsHrsEl) lsHrsEl.textContent = lsTotal.toFixed(1) + 'h';
+      if (lsEnEl) lsEnEl.textContent = hours.en.toFixed(1) + 'h';
+      if (lsTasksEl) lsTasksEl.textContent = `${tasks.filter(t => t.done).length}/${tasks.length}`;
+      if (lsErrEl) lsErrEl.textContent = String(errors.filter(e => !e.resolved).length);
       const totalActual = +(hours.en + hours.vact + hours.thpt + hours.review).toFixed(1);
       const totalTarget = +(TARGET_HOURS.en + TARGET_HOURS.vact + TARGET_HOURS.thpt + TARGET_HOURS.review).toFixed(1);
       const pct = Math.min(100, Math.round((totalActual / totalTarget) * 100));
@@ -2377,6 +2614,32 @@
         applyTheme();
       });
       document.getElementById('quick-agent-btn').addEventListener('click', () => switchTab('agent'));
+      // Landscape Sidebar navigation & collapse controls
+      document.querySelectorAll('.sb-nav-btn[data-tab]').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+      const sbCollapseBtn = document.getElementById('sb-collapse-btn');
+      if (sbCollapseBtn) {
+        sbCollapseBtn.addEventListener('click', () => document.body.classList.toggle('sb-collapsed'));
+      }
+      const sbSettingsBtn = document.getElementById('sb-settings-btn');
+      if (sbSettingsBtn) {
+        sbSettingsBtn.addEventListener('click', () => document.getElementById('open-settings-btn').click());
+      }
+      const sbThemeBtn = document.getElementById('sb-theme-btn');
+      if (sbThemeBtn) {
+        sbThemeBtn.addEventListener('click', () => document.getElementById('theme-toggle-btn').click());
+      }
+      const sbQuickSearch = document.getElementById('sb-quick-search');
+      if (sbQuickSearch) {
+        sbQuickSearch.addEventListener('keydown', e => {
+          if (e.key === 'Enter' && sbQuickSearch.value.trim()) {
+            switchTab('workspace');
+            const fSearch = document.getElementById('formula-search');
+            if (fSearch) { fSearch.value = sbQuickSearch.value.trim(); fSearch.dispatchEvent(new Event('input')); }
+          }
+        });
+      }
       document.getElementById('now-bar-pill').addEventListener('click', () => switchTab('schedule'));
       document.getElementById('open-focus-now-btn').addEventListener('click', () => switchTab('schedule'));
       document.getElementById('goto-workspace-btn').addEventListener('click', () => switchTab('workspace'));
