@@ -106,7 +106,10 @@
       background: rgba(255, 255, 255, 0.88);
       border: 1px solid var(--glass-stroke);
       box-shadow: 0 6px 20px -8px rgba(15, 23, 42, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      max-width: 100%;
+      overflow-x: clip;
     }
+    input, select, textarea { min-width: 0; max-width: 100%; }
     html.dark .liquid-card {
       background: rgba(30, 24, 21, 0.88);
       box-shadow: 0 10px 26px -10px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
@@ -303,7 +306,7 @@
         </div>
         <div class="sb-label min-w-0">
           <div class="text-sm font-extrabold text-slate-900 dark:text-white truncate">Study OS</div>
-          <div class="text-[10px] font-semibold text-slate-500 dark:text-slate-400 truncate">HCMUT 2027 • v4.0</div>
+          <div class="text-[10px] font-semibold text-slate-500 dark:text-slate-400 truncate">HCMUT 2027 • v4.1</div>
         </div>
       </div>
       <button type="button" id="sb-collapse-btn" title="Thu gọn / Mở rộng sidebar" class="btn-spring w-8 h-8 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center text-slate-500 shrink-0">
@@ -424,7 +427,7 @@
           <span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-orange-500/15 text-orange-600 dark:text-orange-400 shrink-0">Đổi ▾</span>
         </button>
         <div class="flex items-center gap-1.5 shrink-0">
-          <span class="text-[10px] font-mono text-slate-400 pr-0.5">v4.0</span>
+          <span class="text-[10px] font-mono text-slate-400 pr-0.5">v4.1</span>
           <button type="button" id="agent-sync-now-btn" title="Đồng bộ tin nhắn mới" class="btn-spring w-8 h-8 rounded-full bg-slate-100/90 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700 flex items-center justify-center text-slate-700 dark:text-slate-200">
             <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
           </button>
@@ -725,10 +728,14 @@
 
             <div class="flex flex-wrap items-center gap-2.5">
               <span class="text-sm font-bold text-slate-700 dark:text-slate-300 mr-1">Môn đang học:</span>
-              <select id="timer-subject" class="px-4 py-2.5 rounded-2xl bg-white/80 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-bold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+              <select id="timer-subject" class="w-full sm:w-auto min-w-0 px-4 py-2.5 rounded-2xl bg-white/80 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-bold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
                 <option value="en">Tiếng Anh (Ưu tiên #1)</option>
-                <option value="vact">ĐGNL V-ACT</option>
-                <option value="thpt">THPTQG (Toán - Lý - Hóa)</option>
+                <option value="tdkh">Tư duy Khoa học (TDKH • V-ACT)</option>
+                <option value="van">Tiếng Việt (V-ACT)</option>
+                <option value="vact">Luyện đề Tổng hợp V-ACT</option>
+                <option value="toan">Toán học (THPTQG &amp; V-ACT)</option>
+                <option value="ly">Vật lí (THPTQG)</option>
+                <option value="hoa">Hóa học (THPTQG)</option>
                 <option value="review">Tổng kết Sổ Lỗi Sai</option>
               </select>
             </div>
@@ -805,11 +812,16 @@
               <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white">Nhiệm Vụ Tuần 01/12 – 06/12</h2>
               <p class="text-sm text-slate-500 dark:text-slate-400">Chỉnh sửa, thêm mới và đánh dấu hoàn thành ngay tại đây mà không cần mở ứng dụng Google Tasks</p>
             </div>
-            <div class="flex flex-wrap gap-2" id="task-filters">
-              <button type="button" data-filter="all" class="task-filter-btn active px-3.5 py-2 rounded-xl bg-blue-600 text-white text-xs font-bold">Tất cả</button>
-              <button type="button" data-filter="en" class="task-filter-btn px-3.5 py-2 rounded-xl bg-white/70 dark:bg-slate-800 text-xs font-bold">Tiếng Anh #1</button>
-              <button type="button" data-filter="vact" class="task-filter-btn px-3.5 py-2 rounded-xl bg-white/70 dark:bg-slate-800 text-xs font-bold">V-ACT</button>
-              <button type="button" data-filter="thpt" class="task-filter-btn px-3.5 py-2 rounded-xl bg-white/70 dark:bg-slate-800 text-xs font-bold">THPTQG</button>
+            <div class="flex flex-wrap gap-1.5" id="task-filters">
+              <button type="button" data-filter="all" class="task-filter-btn active px-3 py-1.5 rounded-xl bg-blue-600 text-white text-xs font-bold">Tất cả</button>
+              <button type="button" data-filter="en" class="task-filter-btn px-3 py-1.5 rounded-xl bg-white/80 dark:bg-slate-800 text-xs font-bold">Tiếng Anh #1</button>
+              <button type="button" data-filter="tdkh" class="task-filter-btn px-3 py-1.5 rounded-xl bg-white/80 dark:bg-slate-800 text-xs font-bold">TDKH</button>
+              <button type="button" data-filter="van" class="task-filter-btn px-3 py-1.5 rounded-xl bg-white/80 dark:bg-slate-800 text-xs font-bold">Tiếng Việt</button>
+              <button type="button" data-filter="vact" class="task-filter-btn px-3 py-1.5 rounded-xl bg-white/80 dark:bg-slate-800 text-xs font-bold">V-ACT</button>
+              <button type="button" data-filter="toan" class="task-filter-btn px-3 py-1.5 rounded-xl bg-white/80 dark:bg-slate-800 text-xs font-bold">Toán</button>
+              <button type="button" data-filter="ly" class="task-filter-btn px-3 py-1.5 rounded-xl bg-white/80 dark:bg-slate-800 text-xs font-bold">Vật lí</button>
+              <button type="button" data-filter="hoa" class="task-filter-btn px-3 py-1.5 rounded-xl bg-white/80 dark:bg-slate-800 text-xs font-bold">Hóa học</button>
+              <button type="button" data-filter="thpt" class="task-filter-btn px-3 py-1.5 rounded-xl bg-white/80 dark:bg-slate-800 text-xs font-bold">THPTQG</button>
             </div>
           </div>
 
@@ -817,8 +829,13 @@
           <form id="add-task-form" class="grid grid-cols-1 sm:grid-cols-12 gap-3">
             <select id="new-task-cat" class="sm:col-span-3 px-4 py-3 rounded-2xl bg-white/80 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-bold">
               <option value="en">Tiếng Anh #1</option>
-              <option value="vact">V-ACT</option>
-              <option value="thpt">THPTQG</option>
+              <option value="tdkh">Tư duy Khoa học (TDKH)</option>
+              <option value="van">Tiếng Việt (V-ACT)</option>
+              <option value="vact">Luyện đề V-ACT</option>
+              <option value="toan">Toán học</option>
+              <option value="ly">Vật lí</option>
+              <option value="hoa">Hóa học</option>
+              <option value="thpt">THPTQG Tổng hợp</option>
             </select>
             <input id="new-task-label" type="text" required placeholder="Nhập nhiệm vụ học tập mới..." class="sm:col-span-6 px-4 py-3 rounded-2xl bg-white/80 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-blue-500" />
             <input id="new-task-due" type="text" placeholder="Hạn (vd: 02/12)" class="sm:col-span-2 px-4 py-3 rounded-2xl bg-white/80 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-blue-500" />
@@ -854,8 +871,12 @@
             <form id="add-exam-form" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
               <select id="exam-type" class="sm:col-span-3 px-3.5 py-2.5 rounded-2xl bg-white/80 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-bold">
                 <option value="V-ACT">V-ACT (/1200)</option>
-                <option value="THPTQG">Toán THPT (/10)</option>
                 <option value="Tiếng Anh">Tiếng Anh (/10)</option>
+                <option value="Toán THPT">Toán THPT (/10)</option>
+                <option value="Vật lí">Vật lí (/10)</option>
+                <option value="Hóa học">Hóa học (/10)</option>
+                <option value="TDKH">Tư duy Khoa học (/300)</option>
+                <option value="Tiếng Việt">Tiếng Việt (/300)</option>
               </select>
               <input id="exam-name" type="text" required placeholder="Tên đề (vd: BlackDragon Đề 2)" class="sm:col-span-5 px-3.5 py-2.5 rounded-2xl bg-white/80 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" />
               <input id="exam-score" type="number" step="0.1" required placeholder="Điểm" class="sm:col-span-2 px-3.5 py-2.5 rounded-2xl bg-white/80 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-bold" />
@@ -940,7 +961,12 @@
           <form id="add-error-form" class="grid grid-cols-1 sm:grid-cols-12 gap-3">
             <select id="err-cat" class="sm:col-span-3 px-4 py-3 rounded-2xl bg-white/80 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-bold">
               <option value="en">Sổ Đỏ — Tiếng Anh #1</option>
-              <option value="vact">Sổ Xanh — V-ACT</option>
+              <option value="tdkh">Sổ Xanh — Tư duy Khoa học (TDKH)</option>
+              <option value="van">Sổ Xanh — Tiếng Việt (V-ACT)</option>
+              <option value="vact">Sổ Xanh — V-ACT Tổng hợp</option>
+              <option value="toan">Sổ Cam — Toán học</option>
+              <option value="ly">Sổ Cam — Vật lí</option>
+              <option value="hoa">Sổ Cam — Hóa học</option>
               <option value="thpt">Sổ Cam — THPTQG</option>
             </select>
             <input id="err-mistake" type="text" required placeholder="Lỗi vừa mắc phải..." class="sm:col-span-4 px-4 py-3 rounded-2xl bg-white/80 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" />
@@ -1078,7 +1104,7 @@
           </div>
 
           <textarea id="json-paste-box" rows="6" placeholder="Hoặc dán trực tiếp nội dung JSON (ví dụ Huan_Study_OS_2026-12-01.json) vào đây rồi bấm Nạp..." class="w-full rounded-2xl bg-white/80 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 p-3.5 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
-          <div class="flex gap-2.5">
+          <div class="flex flex-wrap gap-2.5">
             <button type="button" id="import-json-paste-btn" class="btn-spring px-4 py-2.5 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-sm font-bold">Nạp JSON đã dán</button>
             <button type="button" id="fill-json-box-btn" class="btn-spring px-4 py-2.5 rounded-2xl bg-slate-200/80 dark:bg-slate-800 text-sm font-bold">Hiện JSON hiện tại</button>
           </div>
@@ -1091,9 +1117,9 @@
           </h3>
           <p class="text-sm text-slate-500 dark:text-slate-400">Dán URL Google Apps Script Web App của bạn để web tự đẩy thẳng dữ liệu về Google Sheets &amp; Tasks mà không cần mở app.</p>
 
-          <div class="flex gap-2">
-            <input id="gas-webhook-url" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="flex-1 px-4 py-3 rounded-2xl bg-white/80 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-mono" />
-            <button type="button" id="gas-sync-btn" class="btn-spring px-5 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shrink-0">Đồng bộ ngay</button>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input id="gas-webhook-url" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="w-full sm:flex-1 min-w-0 px-4 py-3 rounded-2xl bg-white/80 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-mono" />
+            <button type="button" id="gas-sync-btn" class="w-full sm:w-auto btn-spring px-5 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shrink-0">Đồng bộ ngay</button>
           </div>
 
           <div class="p-4 rounded-2xl bg-slate-900 text-slate-200 font-mono text-[11px] leading-relaxed overflow-x-auto">
@@ -2238,44 +2264,126 @@
       return clean.trim();
     }
 
-    // Smart Built-in Vietnamese Tutor Fallback (Instant, Context-Aware, Non-Formulaic, Zero Login!)
+    // ==================== AUTONOMOUS STUDY AGENT ENGINE v4.1 (PROACTIVE SKILLS) ====================
+    const SUBJECT_DETECT = [
+      { key: 'tdkh', pillar: 'vact', name: 'Tư duy Khoa học (TDKH)', kws: ['tư duy khoa học', 'tữ duy khoa học', 'tu duy khoa hoc', 'tdkh', 'tư duy', 'tữ duy', 'địa lí', 'địa lý', 'phân tích số liệu'] },
+      { key: 'en', pillar: 'en', name: 'Tiếng Anh #1', kws: ['tiếng anh', 'tieng anh', 'anh văn', 'ngữ pháp', 'từ vựng', 'đọc hiểu', 'empire english', 'ielts', ' anh'] },
+      { key: 'van', pillar: 'vact', name: 'Tiếng Việt (V-ACT)', kws: ['tiếng việt', 'tieng viet', 'ngữ văn', 'văn học', 'môn văn'] },
+      { key: 'toan', pillar: 'thpt', name: 'Toán học', kws: ['toán học', 'môn toán', 'toán', 'toan', 'tiệm cận', 'hàm số', 'tích phân', 'vdc'] },
+      { key: 'ly', pillar: 'thpt', name: 'Vật lí', kws: ['vật lí', 'vật lý', 'vat ly', 'môn lý', 'môn lí'] },
+      { key: 'hoa', pillar: 'thpt', name: 'Hóa học', kws: ['hóa học', 'hoa hoc', 'môn hóa', 'hóa '] },
+      { key: 'vact', pillar: 'vact', name: 'ĐGNL V-ACT', kws: ['v-act', 'vact', 'đgnl', 'đánh giá năng lực', 'blackdragon'] },
+      { key: 'thpt', pillar: 'thpt', name: 'THPTQG', kws: ['thpt', 'thptqg'] },
+      { key: 'review', pillar: 'review', name: 'Tổng kết Sổ Lỗi Sai', kws: ['tổng kết', 'sổ lỗi sai', 'ôn lỗi'] }
+    ];
+
+    function detectSubject(text) {
+      const low = ' ' + text.toLowerCase() + ' ';
+      for (const s of SUBJECT_DETECT) {
+        if (s.kws.some(k => low.includes(k))) return s;
+      }
+      return null;
+    }
+
+    function extractDurationHours(text) {
+      const low = text.toLowerCase();
+      // Match "1 tiếng rưỡi" / "1 giờ rưỡi"
+      const mHalf = low.match(/(\d+)\s*(?:tiếng|giờ|h)\s*rưỡi/);
+      if (mHalf) return parseFloat(mHalf[1]) + 0.5;
+      // Match "1.5 tiếng" / "1,5h" / "2 giờ" / "1 tiếng"
+      const mHr = low.match(/(\d+(?:[.,]\d+)?)\s*(?:tiếng|giờ|h\b)/);
+      if (mHr) return parseFloat(mHr[1].replace(',', '.'));
+      // Match "45 phút" / "30p"
+      const mMin = low.match(/(\d+)\s*(?:phút|phut|p\b)/);
+      if (mMin) return Math.round((parseInt(mMin[1], 10) / 60) * 100) / 100;
+      return null;
+    }
+
+    function getWeakestPillar() {
+      const ratios = [
+        { key: 'en', name: 'Tiếng Anh #1', sub: 'en', done: hours.en, target: TARGET_HOURS.en, ratio: hours.en / TARGET_HOURS.en },
+        { key: 'vact', name: 'V-ACT (TDKH / Văn / Logic)', sub: 'tdkh', done: hours.vact, target: TARGET_HOURS.vact, ratio: hours.vact / TARGET_HOURS.vact },
+        { key: 'thpt', name: 'THPTQG (Toán - Lý - Hóa)', sub: 'toan', done: hours.thpt, target: TARGET_HOURS.thpt, ratio: hours.thpt / TARGET_HOURS.thpt }
+      ];
+      ratios.sort((a, b) => a.ratio - b.ratio);
+      return ratios[0];
+    }
+
+    function applyTimerAdjust(subjectKey, mins) {
+      const sel = document.getElementById('timer-subject');
+      if (sel && Array.from(sel.options).some(o => o.value === subjectKey)) {
+        sel.value = subjectKey;
+      }
+      const presetBtn = document.querySelector(`.timer-preset[data-mins="${mins}"]`);
+      if (presetBtn) presetBtn.click();
+    }
+
+    function autoTickMatchingTask(subjectObj) {
+      if (!subjectObj) return null;
+      const idx = tasks.findIndex(t => !t.done && (
+        t.cat === subjectObj.key ||
+        t.cat === subjectObj.pillar ||
+        subjectObj.kws.some(k => t.label.toLowerCase().includes(k.trim()))
+      ));
+      if (idx !== -1) {
+        tasks[idx].done = true;
+        saveStore('sos27_tasks', tasks);
+        renderTasks();
+        renderOverview();
+        logActivity('Agent', `Tự tick xong: ${tasks[idx].label}`);
+        return tasks[idx];
+      }
+      return null;
+    }
+
+    function proactivelyReschedule(mode) {
+      // mode: 'light' (mệt/chia nhỏ) | 'deep' (tập trung/sắp xếp lại)
+      const weak = getWeakestPillar();
+      const pending = tasks.filter(t => !t.done);
+      const completed = tasks.filter(t => t.done);
+      // Prioritize weakest pillar first, then English #1
+      pending.sort((a, b) => {
+        const score = t => (t.cat === weak.key || t.cat === weak.sub ? 0 : t.cat === 'en' ? 1 : 2);
+        return score(a) - score(b);
+      });
+      tasks = [...pending, ...completed];
+      saveStore('sos27_tasks', tasks);
+      renderTasks();
+      renderOverview();
+      const mins = mode === 'light' ? 25 : 45;
+      applyTimerAdjust(weak.sub, mins);
+      logActivity('Agent', `Tự sắp xếp lại ${pending.length} nhiệm vụ & đặt Timer ${mins}p (${weak.name})`);
+      return { weak, mins, top2: pending.slice(0, 2) };
+    }
+
     function generateSmartTutorReply(text) {
       const low = text.toLowerCase();
       const totalH = (hours.en + hours.vact + hours.thpt + hours.review).toFixed(1);
       const doneCount = tasks.filter(t => t.done).length;
       const nextTasks = tasks.filter(t => !t.done).slice(0, 3);
-      const unresolvedErrors = errors.filter(e => !e.resolved);
 
       if (low.includes('thứ mấy') || low.includes('ngày mấy') || low.includes('mấy giờ') || low.includes('ngày bao nhiêu')) {
         const now = new Date();
         const days = ['Chủ Nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
         const dStr = `${days[now.getDay()]}, ngày ${String(now.getDate()).padStart(2,'0')}/${String(now.getMonth()+1).padStart(2,'0')}/${now.getFullYear()}`;
         const tStr = `${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
-        const focus = nextTasks[0] ? `\n🎯 Ca ưu tiên kế tiếp của Huân: **${nextTasks[0].label}**.` : '';
-        return `📅 Hôm nay là **${dStr}** (hiện tại **${tStr}**).${focus}`;
+        return `📅 Hôm nay là **${dStr}** (lúc **${tStr}**). Ca ưu tiên gần nhất của Huân là **${nextTasks[0] ? nextTasks[0].label : 'Ôn lại Sổ Lỗi Sai'}**.`;
       }
-      if (low.includes('tiến độ') || low.includes('tổng kết') || low.includes('báo cáo') || low.includes('kiểm tra')) {
-        const nextStr = nextTasks.map((t, i) => `${i + 1}. **${t.label}** (${t.due})`).join('\n');
-        return `📊 **Tiến độ thực tế của Huân hiện tại:**\n- Tổng giờ tự học tuần này: **${totalH}h / 29.8h** (Tiếng Anh #1: **${hours.en}h/${TARGET_HOURS.en}h**, V-ACT: **${hours.vact}h/${TARGET_HOURS.vact}h**, THPTQG: **${hours.thpt}h/${TARGET_HOURS.thpt}h**).\n- Nhiệm vụ hoàn thành: **${doneCount}/${tasks.length}** nhiệm vụ.\n\n🎯 **3 ca ưu tiên tiếp theo của bạn:**\n${nextStr || 'Bạn đã hoàn thành toàn bộ nhiệm vụ tuần!'}`;
-      }
-      if (low.includes('bài tập') || low.includes('khởi động') || low.includes('quiz') || low.includes('trắc nghiệm') || low.includes('tiếng anh') || low.includes('since') || low.includes('for')) {
-        return `🇬🇧 **Mini-Quiz Khởi Động Tiếng Anh #1 (Kéo gốc Ngữ pháp):**\n1. She has worked at the semiconductor lab ___ **2024**. *(A. for / B. since)*\n2. The V-ACT report ___ *(complete)* by the students yesterday. *(A. was completed / B. completed)*\n3. The engineer ___ designed this IC chip graduated from HCMUT. *(A. which / B. who)*\n\n💡 **Mẹo nhớ nhanh:** \`since\` + mốc thời gian (2024, last week); \`for\` + khoảng thời gian (3 years, a long time). Bạn gõ đáp án (vd: \`1B 2A 3B\`) để mình chấm ngay nhé!`;
+      if (low.includes('bài tập') || low.includes('khởi động') || low.includes('quiz') || low.includes('trắc nghiệm') || low.includes('since') || low.includes('for')) {
+        return `🇬🇧 **Khởi động nhanh 3 câu Tiếng Anh #1:**\n1. She has worked at the semiconductor lab ___ **2024**. *(A. for / B. since)*\n2. The V-ACT report ___ *(complete)* yesterday. *(A. was completed / B. completed)*\n3. The engineer ___ designed this chip graduated from HCMUT. *(A. which / B. who)*\n\nBạn nhắn đáp án (vd: \`1B 2A 3B\`) để mình chấm và tự cộng giờ luyện tập nhé!`;
       }
       if (/1\s*b.*2\s*a.*3\s*b/i.test(low)) {
-        return `🎉 **Chuẩn 3/3 câu (1B - 2A - 3B)!** Bạn đã nắm rất chắc sự khác biệt giữa \`since\` và \`for\`, câu bị động quá khứ đơn và mệnh đề quan hệ \`who\`. Muốn mình cộng **+0.5h Tiếng Anh** luôn không?`;
+        window.StudyOS.logHours('en', 0.25);
+        return `🎉 **Chuẩn 3/3 (1B - 2A - 3B)!** Mình đã tự cộng **+0.25h** vào Tiếng Anh #1 cho Huân rồi (hiện **${hours.en.toFixed(2)}h/${TARGET_HOURS.en}h**). Muốn tiếp 3 câu thì & mệnh đề quan hệ không?`;
       }
       if (low.includes('bách khoa') || low.includes('hcmut') || low.includes('bán dẫn') || low.includes('vi mạch') || low.includes('tuyển sinh') || low.includes('điểm chuẩn')) {
-        return `🏫 **Cập nhật Tuyển sinh ĐH Bách khoa TP.HCM (HCMUT) 2027:**\n- **Phương thức chủ đạo:** Xét tuyển tổng hợp chiếm **95–99% tổng chỉ tiêu** (kết hợp V-ACT + Tốt nghiệp THPT + Học bạ + Thành tích, môn **Toán nhân hệ số 2**).\n- **Điểm chuẩn tham chiếu 2026:** Kỹ thuật Bán dẫn (**85.80/100** - cao nhất trường), Nhóm Điện - Điện tử - Thiết kế Vi mạch (**84.29/100**), KHMT (**85.45/100**).\n- **Mục tiêu an toàn cho Huân:** V-ACT **980–1,030/1,200** + Toán THPTQG **9.0+** + kéo Tiếng Anh lên **7.0+**.`;
+        return `🏫 **HCMUT 2027:** Xét tuyển tổng hợp giữ **95–99% chỉ tiêu** (V-ACT trọng số cao nhất + THPTQG + Học bạ, Toán x2). Mốc tham chiếu 2026: Kỹ thuật Bán dẫn **85,80/100**, nhóm Điện – Điện tử – Thiết kế Vi mạch **84,29/100**. Mục tiêu an toàn cho Huân: V-ACT **980–1.030/1.200** + Toán **9,0+**.`;
       }
-      if (low.includes('lịch') || low.includes('tối nay') || low.includes('hôm nay') || low.includes('học gì')) {
-        const focus = nextTasks[0] ? `**${nextTasks[0].label}**` : 'ôn lại Sổ Lỗi Sai';
-        return `🗓️ **Kế hoạch chiến đấu hôm nay của Huân:**\nƯu tiên số 1 ngay lúc này là: ${focus}.\nBạn cũng đang có **${unresolvedErrors.length} lỗi sai** cần tránh (${unresolvedErrors.map(e => e.mistake).slice(0, 2).join('; ')}). Mình đã đồng bộ tin nhắn này lên GitHub cho Gemini Pro & Antigravity cùng theo dõi!`;
+      if (low.includes('tiến độ') || low.includes('tổng kết') || low.includes('báo cáo')) {
+        const weak = getWeakestPillar();
+        return `📊 **Cập nhật nhanh:** Bạn đã tích lũy **${totalH}h / 29.8h** tuần này (Anh #1: **${hours.en}h**, V-ACT: **${hours.vact}h**, THPTQG: **${hours.thpt}h**) và xong **${doneCount}/${tasks.length}** nhiệm vụ.\n\n⚡ **Đề xuất chủ động:** Mục đang thiếu hụt nhất là **${weak.name}** (${weak.done}h/${weak.target}h) — nhắn *"sắp xếp lại lịch"* để mình tự đẩy lên đầu và đặt sẵn Timer cho bạn nhé!`;
       }
-      if (low.includes('mệt') || low.includes('buồn ngủ') || low.includes('chia nhỏ') || low.includes('nhẹ')) {
-        return `💪 Nếu hôm nay hơi mệt sau ca học thêm, Huân đừng ép ngồi 2 tiếng liền nhé. Hãy bật **Bộ Đếm Im Lặng 25 phút** ở tab Lịch & Ca Học, giải gọn **15 câu ngữ pháp Tiếng Anh** rồi nghỉ 5 phút. Học ít mà đều đặn mỗi tối vẫn giữ vững nhịp đỗ HCMUT!`;
-      }
-      const focusTask = nextTasks[0] ? nextTasks[0].label : 'Luyện đề Tiếng Anh & V-ACT';
-      return `Mình đã ghi nhận và đồng bộ tin nhắn của Huân lên GitHub (\`study_os_state.json\`) cho **Gemini Pro & Antigravity**!\n\nHiện bạn đang ở **${totalH}h/29.8h** tuần này (${doneCount}/${tasks.length} nhiệm vụ). Ca tiếp theo đang chờ bạn là: **${focusTask}** — bạn muốn mình ra 3 câu trắc nghiệm khởi động hay cộng giờ học luôn?`;
+      return `Mình đã ghi nhận tin nhắn của Huân! Nếu bạn muốn mình **cập nhật tiến độ** (vd: *"xong 1 tiếng TDKH"*), **tự sắp xếp lại ca học** (vd: *"hôm nay hơi mệt, xếp lại lịch nhẹ"*), hay **ra đề khởi động**, cứ nhắn tự nhiên — mình sẽ tự động chỉnh trực tiếp trên bảng nhiệm vụ & Timer cho bạn.`;
     }
 
     async function processAgentCommand(raw) {
@@ -2284,61 +2392,93 @@
       pushChat('user', text);
       const low = text.toLowerCase();
 
-      // 1. Instant deterministic action shortcuts (Log hours, Add error, Add task, Add exam score)
-      const mHour = low.match(/(?:cộng|thêm)\s+(\d+(?:[.,]\d+)?)\s*(?:h|giờ)/);
-      if (mHour) {
-        const val = parseFloat(mHour[1].replace(',', '.'));
-        const cat = low.includes('v-act') || low.includes('vact') ? 'vact' : low.includes('thpt') || low.includes('toán') || low.includes('lý') || low.includes('hóa') ? 'thpt' : low.includes('tổng kết') ? 'review' : 'en';
-        window.StudyOS.logHours(cat, val);
-        const names = { en: 'Tiếng Anh #1', vact: 'V-ACT', thpt: 'THPTQG', review: 'Tổng kết CN' };
-        pushChat('agent', `Đã cộng **+${val}h** vào mục **${names[cat]}**! Tổng tuần hiện tại là **${(hours.en + hours.vact + hours.thpt + hours.review).toFixed(1)}h**.`);
-        if (ghPat) window.StudyOS.pushToGitHub();
-        return;
-      }
-      const mExam = low.match(/(?:thêm điểm|nhập điểm)\s+(v-act|vact|toán|tiếng anh|anh|lý|hóa)\s+(\d+(?:[.,]\d+)?)/i);
-      if (mExam) {
-        const rawType = mExam[1].toUpperCase();
-        const score = parseFloat(mExam[2].replace(',', '.'));
-        const isVact = rawType.includes('V');
-        window.StudyOS.addExam(isVact ? 'V-ACT' : 'THPTQG', `Đề ${rawType} mới`, score, isVact ? 1200 : 10);
-        pushChat('agent', `Đã lưu điểm **${rawType}: ${score}/${isVact ? 1200 : 10}** vào bảng Điểm Thi Thử & cập nhật dự báo điểm xét tuyển HCMUT!`);
-        if (ghPat) window.StudyOS.pushToGitHub();
-        return;
-      }
-      if (low.startsWith('ghi lỗi sai') || low.startsWith('thêm việc:')) {
-        if (low.startsWith('ghi lỗi sai')) {
-          const body = text.replace(/^ghi lỗi sai\s*(?:tiếng anh|v-act|thptqg)?\s*[:\-]?\s*/i, '');
-          const parts = body.split('|');
-          const cat = low.includes('v-act') ? 'vact' : low.includes('thpt') || low.includes('toán') || low.includes('hóa') ? 'thpt' : 'en';
-          window.StudyOS.addError(cat, parts[0] || body, parts[1] || 'Ôn lại vào Chủ Nhật 09:30');
-          pushChat('agent', `Đã lưu vào **${KEEP_META[cat].title}**!`);
-        } else {
-          const label = text.replace(/^thêm việc\s*[:\-]?\s*/i, '');
-          const cat = low.includes('v-act') ? 'vact' : low.includes('thpt') || low.includes('toán') ? 'thpt' : 'en';
-          window.StudyOS.addTask(cat, label || 'Nhiệm vụ mới', 'Hôm nay');
-          pushChat('agent', `Đã thêm nhiệm vụ **${label}** vào Google Tasks Mirror!`);
-        }
-        if (ghPat) window.StudyOS.pushToGitHub();
-        return;
-      }
+      // ==================== SKILL 1: NATURAL STUDY REPORT & AUTO-ADJUSTMENT ====================
+      const durHrs = extractDurationHours(text);
+      const detectedSub = detectSubject(text);
+      const isReportIntent = durHrs !== null && (
+        low.includes('xong') || low.includes('hoàn thành') || low.includes('cộng') ||
+        low.includes('thêm') || low.includes('tiến độ') || low.includes('vừa học') ||
+        low.includes('mới học') || low.includes('đã học') || low.includes('phiên học')
+      );
+      if (isReportIntent) {
+        const sub = detectedSub || { key: 'en', pillar: 'en', name: 'Tiếng Anh #1' };
+        window.StudyOS.logHours(sub.key, durHrs);
+        const ticked = (low.includes('xong') || low.includes('hoàn thành')) ? autoTickMatchingTask(sub) : null;
+        const weak = getWeakestPillar();
+        const nextMins = durHrs >= 1.5 ? 25 : 45;
+        applyTimerAdjust(weak.sub, nextMins);
+        const totalH = (hours.en + hours.vact + hours.thpt + hours.review).toFixed(1);
 
-      // 2. If in Instant Tutor mode OR question matches structured study coaching, answer with 0ms latency + sync to GitHub
-      if (aiConfig.provider === 'tutor_en') {
-        const reply = generateSmartTutorReply(text);
+        let reply = `✅ **Đã tự động cập nhật tiến độ cho Huân:**\n- Đã cộng **+${durHrs}h** vào **${sub.name}** (tổng tuần hiện tại: **${totalH}h / 29.8h**).`;
+        if (ticked) {
+          reply += `\n- Đã tự đánh dấu hoàn thành nhiệm vụ: **${ticked.label}**.`;
+        }
+        reply += `\n\n🧭 **Điều chỉnh phiên tiếp theo:** Sau ca ${sub.name} vừa rồi, mảng đang cần kéo nhất là **${weak.name}** (${weak.done}h/${weak.target}h). Mình đã tự cài sẵn **Bộ Đếm Im Lặng ${nextMins} phút** cho môn **${weak.name}** ở tab Lịch & Timer — nghỉ 10 phút rồi vào chiến tiếp nhé!`;
         pushChat('agent', reply);
         if (ghPat) window.StudyOS.pushToGitHub();
         return;
       }
 
-      pushChat('agent', 'Đang xử lý & đồng bộ GitHub...');
+      // ==================== SKILL 2: PROACTIVE RESCHEDULER & ENERGY MATCHER ====================
+      const isScheduleIntent = low.includes('sắp xếp') || low.includes('xếp lịch') || low.includes('chia nhỏ') ||
+        low.includes('dời ca') || low.includes('điều chỉnh phiên') || low.includes('mệt') || low.includes('buồn ngủ') ||
+        low.includes('ưu tiên môn nào') || low.includes('học gì tiếp') || low.includes('lịch hôm nay');
+      if (isScheduleIntent) {
+        const isTired = low.includes('mệt') || low.includes('buồn ngủ') || low.includes('chia nhỏ') || low.includes('nhẹ');
+        const plan = proactivelyReschedule(isTired ? 'light' : 'deep');
+        const listStr = plan.top2.map((t, i) => `${i + 1}. **${t.label}** (${t.due})`).join('\n');
+        const reply = isTired
+          ? `🔋 **Đã chuyển sang chế độ nhẹ (25 phút/phiên):**\nMình đã tự sắp xếp lại danh sách nhiệm vụ ưu tiên **${plan.weak.name}** lên đầu và chỉnh sẵn **Timer 25 phút** để bạn học gọn không bị quá tải:\n${listStr}\n\nLàm gọn 1 phiên 25 phút rồi báo mình cộng giờ nhé!`
+          : `⚡ **Đã tự động sắp xếp lại ưu tiên phiên học:**\nDựa trên số giờ đang thiếu hụt nhất (**${plan.weak.name}**: ${plan.weak.done}h/${plan.weak.target}h), mình đã đẩy 2 việc quan trọng nhất lên đầu bảng Google Tasks Mirror và đặt sẵn **Timer ${plan.mins} phút**:\n${listStr}\n\nBạn muốn bắt đầu ngay ca #1 không?`;
+        pushChat('agent', reply);
+        if (ghPat) window.StudyOS.pushToGitHub();
+        return;
+      }
+
+      // ==================== SKILL 3: EXAM SCORE, ERROR NOTEBOOK & TASK CREATION ====================
+      const mExam = low.match(/(?:thêm điểm|nhập điểm|thi thử|được)\s+(v-act|vact|toán|tiếng anh|anh|lý|hóa|tdkh)\s*(?:được)?\s+(\d+(?:[.,]\d+)?)/i);
+      if (mExam) {
+        const rawType = mExam[1].toUpperCase();
+        const score = parseFloat(mExam[2].replace(',', '.'));
+        const isVact = rawType.includes('V');
+        window.StudyOS.addExam(isVact ? 'V-ACT' : rawType, `Đề ${rawType} mới`, score, isVact ? 1200 : 10);
+        pushChat('agent', `📈 Đã lưu điểm **${rawType}: ${score}/${isVact ? 1200 : 10}** vào bảng Điểm Thi Thử & tự tính lại dự báo xét tuyển HCMUT!`);
+        if (ghPat) window.StudyOS.pushToGitHub();
+        return;
+      }
+      if (low.startsWith('ghi lỗi sai') || low.includes('hay sai ') || low.includes('bị nhầm ')) {
+        const sub = detectedSub || { key: 'en', pillar: 'en', name: 'Tiếng Anh #1' };
+        const body = text.replace(/^(?:ghi lỗi sai|mình hay sai|hay sai|bị nhầm)\s*(?:tiếng anh|v-act|thptqg|toán|lý|hóa|tdkh)?\s*[:\-]?\s*/i, '');
+        const parts = body.split('|');
+        window.StudyOS.addError(sub.key, parts[0] || body, parts[1] || 'Ôn lại vào phiên Tổng kết Chủ Nhật 09:30');
+        pushChat('agent', `📝 Đã ghi lỗi **${sub.name}** vào Sổ Lỗi Sai Keep Mirror: *"${parts[0] || body}"*.`);
+        if (ghPat) window.StudyOS.pushToGitHub();
+        return;
+      }
+      if (low.startsWith('thêm việc') || low.startsWith('nhắc mình') || low.startsWith('tạo nhiệm vụ')) {
+        const sub = detectedSub || { key: 'en', pillar: 'en', name: 'Tiếng Anh #1' };
+        const label = text.replace(/^(?:thêm việc|nhắc mình|tạo nhiệm vụ)\s*[:\-]?\s*/i, '');
+        window.StudyOS.addTask(sub.key, label || 'Nhiệm vụ mới', 'Hôm nay');
+        pushChat('agent', `✅ Đã thêm vào **${sub.name}**: **${label}** (đồng bộ lên bảng Nhiệm Vụ Tuần).`);
+        if (ghPat) window.StudyOS.pushToGitHub();
+        return;
+      }
+
+      // ==================== SKILL 4: CLOUD AI WITH FULL AGENTIC TOOL-CALLING ====================
+      if (aiConfig.provider === 'tutor_en') {
+        pushChat('agent', generateSmartTutorReply(text));
+        if (ghPat) window.StudyOS.pushToGitHub();
+        return;
+      }
+
+      pushChat('agent', 'Đang suy nghĩ...');
       const bubbleIdx = chatMessages.length - 1;
       if (ghPat) { window.StudyOS.pushToGitHub(); }
 
-      // 3. Try Keyless Cloud AI via native AndroidNet (NO Puter login popup ever!)
       try {
         const compactPrompt = text.slice(0, 500);
-        const compactSys = (aiConfig.systemPrompt || AI_PERSONAS.friendly).slice(0, 380)
-          + ` Du lieu Huan: Anh ${hours.en}/${TARGET_HOURS.en}h, VACT ${hours.vact}/${TARGET_HOURS.vact}h, THPT ${hours.thpt}/${TARGET_HOURS.thpt}h.`;
+        const compactSys = (aiConfig.systemPrompt || AI_PERSONAS.friendly).slice(0, 360)
+          + ` Trang thai Huan: Anh ${hours.en}/${TARGET_HOURS.en}h, VACT ${hours.vact}/${TARGET_HOURS.vact}h, THPT ${hours.thpt}/${TARGET_HOURS.thpt}h, xong ${tasks.filter(t=>t.done).length}/${tasks.length} viec. Tra loi tu nhien nhu gia su 1-1, KHONG lap lai bao cao cu. Neu can cap nhat gio/viec/loi sai, chen the [[ACTION:logHours:vact|1.0]] hoac [[ACTION:addTask:tdkh|Noi dung|Hom nay]].`;
         const getUrl = 'https://text.pollinations.ai/' + encodeURIComponent(compactPrompt)
           + '?model=openai&seed=' + Math.floor(Math.random() * 99999)
           + '&system=' + encodeURIComponent(compactSys);
@@ -2366,7 +2506,6 @@
       } catch (e) {
       }
 
-      // 4. Instant Smart Tutor + Antigravity/Gemini Pro GitHub Bridge (Never fails, never shows error!)
       chatMessages[bubbleIdx].text = generateSmartTutorReply(text);
       saveStore('sos27_chat', chatMessages);
       renderChat();
@@ -2532,8 +2671,10 @@
         logActivity('Cập nhật', `Đổi trạng thái nhiệm vụ ${id}`);
       },
       logHours: (cat, delta) => {
-        if (hours[cat] === undefined) return false;
-        hours[cat] = Math.max(0, Math.round((hours[cat] + delta) * 100) / 100);
+        const pillarMap = { en: 'en', vact: 'vact', tdkh: 'vact', van: 'vact', thpt: 'thpt', toan: 'thpt', ly: 'thpt', hoa: 'thpt', review: 'review' };
+        const pKey = pillarMap[cat] || 'en';
+        if (hours[pKey] === undefined) return false;
+        hours[pKey] = Math.max(0, Math.round((hours[pKey] + delta) * 100) / 100);
         saveStore('sos27_hours', hours);
         renderOverview();
         logActivity('Giờ học', `${delta >= 0 ? '+' : ''}${delta}h cho ${cat}`);
@@ -2551,6 +2692,10 @@
         return entry;
       },
       addError: (cat, mistake, fix) => {
+        const errPillarMap = { en: 'en', vact: 'vact', tdkh: 'vact', van: 'vact', thpt: 'thpt', toan: 'thpt', ly: 'thpt', hoa: 'thpt' };
+        const subTag = { tdkh: '[TDKH] ', van: '[Tiếng Việt] ', toan: '[Toán] ', ly: '[Vật lí] ', hoa: '[Hóa] ' }[cat] || '';
+        cat = errPillarMap[cat] || 'en';
+        if (subTag && !String(mistake).startsWith('[')) mistake = subTag + mistake;
         const err = { id: 'err_' + Date.now(), cat: cat || 'en', mistake, fix: fix || '', resolved: false };
         errors.unshift(err);
         saveStore('sos27_errors', errors);
