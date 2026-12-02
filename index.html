@@ -2526,7 +2526,7 @@
         renderChat();
       }
 
-      // Keyboard-aware Floating Chat Composer (Samsung A55 edge-to-edge visualViewport lift!)
+      // Keyboard-aware Floating Chat Composer (Works on Android 15/16/17 Edge-to-Edge even when visualViewport doesn't shrink!)
       (function setupKeyboardLift() {
         const composer = document.getElementById('agent-floating-composer');
         const inputEl = document.getElementById('agent-chat-input');
@@ -2535,20 +2535,23 @@
         if (!composer || !inputEl) return;
 
         let baselineH = window.innerHeight;
+        let isFocused = false;
+
         function updateComposerPosition() {
           const vv = window.visualViewport;
-          const active = document.activeElement === inputEl;
           let kb = 0;
           if (vv) {
             if (vv.height > baselineH) baselineH = vv.height;
             kb = Math.max(0, window.innerHeight - (vv.height + vv.offsetTop));
-            if (kb < 40 && active && baselineH - vv.height > 120) {
+            if (kb < 40 && baselineH - vv.height > 120) {
               kb = baselineH - vv.height;
             }
           }
-          const isOpen = kb > 80 || (active && window.innerHeight < baselineH - 120);
-          if (isOpen) {
-            const liftPx = kb > 80 ? Math.round(kb + 10) : 12;
+          const active = isFocused || document.activeElement === inputEl;
+          if (kb > 80 || active) {
+            // If Android edge-to-edge doesn't report IME height (kb <= 80), lift to 52vh (just above Samsung A55 keyboard!)
+            const liftPx = kb > 80 ? Math.round(kb + 10) : Math.round(window.innerHeight * 0.525);
+            composer.style.transition = 'bottom 0.18s cubic-bezier(0.22, 1, 0.36, 1)';
             composer.style.bottom = liftPx + 'px';
             if (dockNav) dockNav.style.display = 'none';
             if (chipsRow) chipsRow.style.display = 'none';
@@ -2556,6 +2559,7 @@
             if (feed) feed.style.paddingBottom = (liftPx + 96) + 'px';
             requestAnimationFrame(() => window.scrollTo(0, document.body.scrollHeight));
           } else {
+            composer.style.transition = 'bottom 0.18s cubic-bezier(0.22, 1, 0.36, 1)';
             composer.style.bottom = 'calc(var(--safe-bottom, 0px) + 84px)';
             if (dockNav) dockNav.style.display = '';
             if (chipsRow) chipsRow.style.display = aiConfig.showChips === false ? 'none' : '';
@@ -2570,10 +2574,13 @@
         }
         window.addEventListener('resize', updateComposerPosition);
         inputEl.addEventListener('focus', () => {
-          setTimeout(updateComposerPosition, 80);
-          setTimeout(updateComposerPosition, 280);
+          isFocused = true;
+          updateComposerPosition();
+          setTimeout(updateComposerPosition, 120);
+          setTimeout(updateComposerPosition, 320);
         });
         inputEl.addEventListener('blur', () => {
+          isFocused = false;
           setTimeout(updateComposerPosition, 120);
         });
       })();
