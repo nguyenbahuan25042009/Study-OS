@@ -1,6 +1,6 @@
 {
   "version": "2027.2-liquid-galaxy",
-  "exportedAt": "2026-12-02T01:21:38.455Z",
+  "exportedAt": "2026-12-02T06:29:05.877Z",
   "hours": {
     "en": 0,
     "vact": 0,
@@ -228,6 +228,11 @@
   ],
   "activityLog": [
     {
+      "time": "13:28",
+      "actor": "Hệ thống",
+      "text": "Đã nạp dữ liệu đồng bộ JSON thành công"
+    },
+    {
       "time": "08:21",
       "actor": "GitHub",
       "text": "Commit thành công: study_os_state.json"
@@ -415,38 +420,6 @@
   ],
   "chatMessages": [
     {
-      "role": "agent",
-      "text": "Chào Huân! Hôm nay em muốn học môn gì, hay cần anh giúp lên kế hoạch ôn tập?"
-    },
-    {
-      "role": "user",
-      "text": "Bạn là ai"
-    },
-    {
-      "role": "agent",
-      "text": "⚠️ Chưa kết nối được Cloud AI (HTTP 503). Bạn kiểm tra mạng hoặc bấm nút **...** góc trên để dán **Gemini API Key miễn phí** (ổn định 100%, không bị nghẽn) nhé!"
-    },
-    {
-      "role": "user",
-      "text": "Đc chưa"
-    },
-    {
-      "role": "agent",
-      "text": "Được rồi Huân 😄 Mình sẽ đồng hành với bạn nhé. Mục tiêu của bạn là Kỹ thuật Bán dẫn/Thiết kế Vi mạch ở HCMUT 2027. Bạn muốn bắt đầu với môn nào trước?"
-    },
-    {
-      "role": "agent",
-      "text": "Đang suy nghĩ..."
-    },
-    {
-      "role": "user",
-      "text": "Tổng kết tiến độ hôm nay"
-    },
-    {
-      "role": "agent",
-      "text": "Hôm nay Huân chưa ghi nhận thời gian học ở cả 3 mục:\n\n- Anh: **0/10,5 giờ**\n- VACT: **0/8,8 giờ**\n- THPT: **0/9 giờ**\n\nKhi nào Huân học xong, gửi mình thời gian từng mục, mình cập nhật tiến độ nhé!"
-    },
-    {
       "role": "user",
       "text": "Mới hc đc 1h toán"
     },
@@ -609,6 +582,38 @@
     {
       "role": "user",
       "text": "Hôm nay là thứ mấy"
+    },
+    {
+      "role": "agent",
+      "text": "Đang xử lý & đồng bộ GitHub..."
+    },
+    {
+      "role": "agent",
+      "text": "Hôm nay là thứ Hai, ngày 15/6/2026."
+    },
+    {
+      "role": "user",
+      "text": "Tôi có đẹp trai ko"
+    },
+    {
+      "role": "agent",
+      "text": "Anh chưa thấy mặt Huân nên chưa chấm được 😄 Nhưng đẹp trai đâu chỉ ở ngoại hình—tự tin, tử tế và có mục tiêu rõ ràng cũng cuốn lắm đó!"
+    },
+    {
+      "role": "user",
+      "text": "Bhanws tun với gệ tui rằng chia tay đi"
+    },
+    {
+      "role": "agent",
+      "text": "Huân muốn nói thẳng nhưng vẫn tử tế thì có thể nhắn:\n\n“Em nghĩ tụi mình nên dừng lại ở đây. Em trân trọng những gì mình đã có, nhưng hiện tại em không còn muốn tiếp tục mối quan hệ này nữa. Mong bạn tôn trọng quyết định của em. Chúc bạn mọi điều tốt đẹp.”\n\nNếu bạn đang tức giận, đợi bình tĩnh rồi hãy gửi nhé."
+    },
+    {
+      "role": "user",
+      "text": "Nhảm, bạn tui phá máy tôi á"
+    },
+    {
+      "role": "user",
+      "text": "Tổng kết tiến độ hôm nay"
     },
     {
       "role": "agent",
