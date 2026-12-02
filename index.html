@@ -206,47 +206,83 @@
   <!-- Toast Banner -->
   <div id="toast-container" class="fixed left-1/2 -translate-x-1/2 z-[100] pointer-events-none max-w-[92vw]" style="top: calc(var(--safe-top, 16px) + 74px);"></div>
 
-  <!-- Top Galaxy OS Now Bar Header -->
-  <header class="sticky top-0 z-40 px-4 pb-2" style="padding-top: calc(var(--safe-top) + 12px);">
-    <div class="max-w-6xl mx-auto now-bar rounded-full px-4 py-2.5 flex items-center justify-between gap-3">
-      <!-- Brand + Live Clock -->
-      <div class="flex items-center gap-3 min-w-0">
-        <div class="w-10 h-10 rounded-2xl accent-grad text-white flex items-center justify-center shrink-0">
-          <i data-lucide="sparkles" class="w-5 h-5"></i>
+  <!-- Top Galaxy OS Now Bar Header (Roomier Capsule + Locked Model Switcher & Top Chat Bar on Agent tab) -->
+  <header class="sticky top-0 z-40 px-3 pb-2 space-y-2" style="padding-top: calc(var(--safe-top, 16px) + 10px);">
+    <div class="max-w-6xl mx-auto now-bar rounded-[28px] px-4 py-3 space-y-2.5">
+      <!-- Row 1: Roomier Brand + Right Controls -->
+      <div class="flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0 flex-1">
+          <div class="w-11 h-11 rounded-2xl accent-grad text-white flex items-center justify-center shrink-0 shadow-sm">
+            <i data-lucide="sparkles" class="w-5 h-5"></i>
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <span class="font-extrabold text-base sm:text-lg tracking-tight truncate">Study OS 2027</span>
+              <span class="hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 agent-dot"></span>
+                Agent Online
+              </span>
+            </div>
+            <div id="now-bar-subtitle" class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 truncate">
+              HCMUT Bán Dẫn &amp; Vi Mạch • Ưu tiên #1 Tiếng Anh
+            </div>
+          </div>
         </div>
-        <div class="min-w-0">
-          <div class="flex items-center gap-2">
-            <span class="font-extrabold text-base sm:text-lg tracking-tight truncate">Study OS 2027</span>
-            <span class="hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">
-              <span class="w-2 h-2 rounded-full bg-emerald-500 agent-dot"></span>
-              Agent Online
-            </span>
-          </div>
-          <div id="now-bar-subtitle" class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 truncate">
-            HCMUT Bán Dẫn &amp; Vi Mạch • Ưu tiên #1 Tiếng Anh
-          </div>
+
+        <!-- Center Galaxy Now Pill (Desktop) -->
+        <button type="button" id="now-bar-pill" class="hidden lg:flex items-center gap-2.5 px-4 py-2 rounded-full accent-soft-bg border border-current/15 text-sm font-bold btn-spring">
+          <i data-lucide="clock" class="w-4 h-4 shrink-0"></i>
+          <span id="now-bar-mission" class="truncate max-w-[290px]">Ca tối 21:20 • Tiếng Anh #1</span>
+          <span id="now-bar-clock" class="px-2 py-0.5 rounded-full bg-white/80 dark:bg-slate-800 text-xs font-bold text-slate-800 dark:text-slate-200">--:--</span>
+        </button>
+
+        <!-- Right Quick Controls -->
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button" id="quick-agent-btn" class="btn-spring inline-flex items-center gap-1.5 px-3 py-2 rounded-full accent-grad text-white text-sm font-bold">
+            <i data-lucide="bot" class="w-4 h-4"></i>
+            <span class="hidden sm:inline">Hỏi Agent</span>
+          </button>
+          <button type="button" id="open-settings-btn" aria-label="Cài đặt và tùy biến giao diện" class="btn-spring w-9 h-9 rounded-full bg-slate-200/75 dark:bg-slate-800/85 hover:bg-slate-300/75 dark:hover:bg-slate-700 flex items-center justify-center text-slate-800 dark:text-slate-100">
+            <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
+          </button>
+          <button type="button" id="theme-toggle-btn" aria-label="Đổi giao diện sáng tối" class="btn-spring w-9 h-9 rounded-full bg-slate-200/75 dark:bg-slate-800/85 hover:bg-slate-300/75 dark:hover:bg-slate-700 flex items-center justify-center text-slate-800 dark:text-slate-100">
+            <i data-lucide="moon" id="theme-icon" class="w-4 h-4"></i>
+          </button>
         </div>
       </div>
 
-      <!-- Center Galaxy Now Pill (Dynamic Next Mission) -->
-      <button type="button" id="now-bar-pill" class="hidden lg:flex items-center gap-2.5 px-4 py-2 rounded-full accent-soft-bg border border-current/15 text-sm font-bold btn-spring">
-        <i data-lucide="clock" class="w-4 h-4 shrink-0"></i>
-        <span id="now-bar-mission" class="truncate max-w-[290px]">Ca tối 21:20 • Tiếng Anh #1</span>
-        <span id="now-bar-clock" class="px-2 py-0.5 rounded-full bg-white/80 dark:bg-slate-800 text-xs font-bold text-slate-800 dark:text-slate-200">--:--</span>
-      </button>
+      <!-- Row 2 (Only on Agent Tab): Locked Compact Model Switcher + Sync + "..." inside Header Capsule -->
+      <div id="agent-pinned-topbar" class="hidden pt-2.5 border-t border-slate-200/75 dark:border-slate-700/75 flex items-center justify-between gap-2">
+        <button type="button" id="agent-quick-model-btn" title="Bấm để đổi nhanh chế độ AI" class="btn-spring flex items-center gap-2 min-w-0 px-3 py-1.5 rounded-full bg-slate-100/90 dark:bg-slate-800/90 border border-slate-200/80 dark:border-slate-700/80">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span>
+          <span id="ai-live-badge" class="text-xs font-extrabold text-slate-900 dark:text-white truncate">Antigravity Live ✓</span>
+          <span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-orange-500/15 text-orange-600 dark:text-orange-400 shrink-0">Đổi ▾</span>
+        </button>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <span class="text-[10px] font-mono text-slate-400 pr-0.5">v3.5</span>
+          <button type="button" id="agent-sync-now-btn" title="Đồng bộ tin nhắn mới" class="btn-spring w-8 h-8 rounded-full bg-slate-100/90 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700 flex items-center justify-center text-slate-700 dark:text-slate-200">
+            <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+          </button>
+          <button type="button" id="agent-menu-btn" title="Tùy biến AI & Model" class="btn-spring w-8 h-8 rounded-full bg-slate-100/90 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700 flex items-center justify-center text-slate-800 dark:text-white font-black">
+            <i data-lucide="more-horizontal" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+    </div>
 
-      <!-- Right Quick Controls -->
-      <div class="flex items-center gap-2 shrink-0">
-        <button type="button" id="quick-agent-btn" class="btn-spring inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full accent-grad text-white text-sm font-bold">
-          <i data-lucide="bot" class="w-4 h-4"></i>
-          <span class="hidden sm:inline">Hỏi Agent</span>
+    <!-- Top-Pinned Chat Input Bar (Locked directly below Header on Agent tab — NEVER covered by Android keyboard!) -->
+    <div id="agent-floating-composer" class="hidden max-w-2xl mx-auto space-y-1.5">
+      <form id="agent-chat-form" class="bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl rounded-[26px] p-1.5 pl-4 flex items-center gap-2 shadow-lg border border-slate-200/90 dark:border-slate-700/90">
+        <input id="agent-chat-input" type="text" required autocomplete="off" placeholder="Hỏi Study Agent bất cứ điều gì..." class="flex-1 min-w-0 bg-transparent text-sm sm:text-base text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none py-2" />
+        <button type="submit" aria-label="Gửi tin nhắn" class="btn-spring w-10 h-10 rounded-full accent-grad text-white flex items-center justify-center shrink-0 shadow-md">
+          <i data-lucide="arrow-up" class="w-5 h-5"></i>
         </button>
-        <button type="button" id="open-settings-btn" aria-label="Cài đặt và tùy biến giao diện" class="btn-spring w-10 h-10 rounded-full bg-slate-200/75 dark:bg-slate-800/85 hover:bg-slate-300/75 dark:hover:bg-slate-700 flex items-center justify-center text-slate-800 dark:text-slate-100">
-          <i data-lucide="sliders-horizontal" class="w-5 h-5"></i>
-        </button>
-        <button type="button" id="theme-toggle-btn" aria-label="Đổi giao diện sáng tối" class="btn-spring w-10 h-10 rounded-full bg-slate-200/75 dark:bg-slate-800/85 hover:bg-slate-300/75 dark:hover:bg-slate-700 flex items-center justify-center text-slate-800 dark:text-slate-100">
-          <i data-lucide="moon" id="theme-icon" class="w-5 h-5"></i>
-        </button>
+      </form>
+      <div id="agent-quick-chips-row" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5">
+        <button type="button" data-cmd="Tổng kết tiến độ hôm nay" class="agent-quick-cmd btn-spring shrink-0 px-3 py-1 rounded-full bg-white/90 dark:bg-slate-800/90 border border-slate-200/80 dark:border-slate-700/80 shadow-xs text-xs font-semibold text-slate-700 dark:text-slate-200">📊 Tiến độ</button>
+        <button type="button" data-cmd="Cộng 1h Tiếng Anh" class="agent-quick-cmd btn-spring shrink-0 px-3 py-1 rounded-full bg-white/90 dark:bg-slate-800/90 border border-slate-200/80 dark:border-slate-700/80 shadow-xs text-xs font-semibold text-slate-700 dark:text-slate-200">➕ 1h Anh</button>
+        <button type="button" data-cmd="Ghi lỗi sai Tiếng Anh: Quên chia động từ số ít | Chủ ngữ ngôi 3 số ít thêm s/es" class="agent-quick-cmd btn-spring shrink-0 px-3 py-1 rounded-full bg-white/90 dark:bg-slate-800/90 border border-slate-200/80 dark:border-slate-700/80 shadow-xs text-xs font-semibold text-slate-700 dark:text-slate-200">📝 Ghi lỗi sai</button>
+        <button type="button" data-cmd="Thêm việc: Luyện 20 câu đọc hiểu Empire" class="agent-quick-cmd btn-spring shrink-0 px-3 py-1 rounded-full bg-white/90 dark:bg-slate-800/90 border border-slate-200/80 dark:border-slate-700/80 shadow-xs text-xs font-semibold text-slate-700 dark:text-slate-200">✅ Thêm việc</button>
       </div>
     </div>
   </header>
@@ -747,7 +783,7 @@
     <section id="tab-agent" class="tab-view hidden">
       <div class="max-w-2xl mx-auto flex flex-col min-h-[calc(100dvh-230px)]">
         <!-- Airy Full-Width Chat Messages Stream (pt-16 clears the fixed slim Model Bar!) -->
-        <div id="agent-chat-feed" class="flex-1 space-y-4 pt-16 pb-48 px-1 overflow-y-auto"></div>
+        <div id="agent-chat-feed" class="flex-1 space-y-4 pt-1 pb-28 px-1 overflow-y-auto"></div>
       </div>
     </section>
 
@@ -2501,67 +2537,24 @@
         renderChat();
       }
 
-      // Bulletproof Keyboard Lift (Android 15/16/17 Samsung A55 — NEVER hidden behind keyboard!)
-      (function setupKeyboardLift() {
-        const composer = document.getElementById('agent-floating-composer');
+      // Top-Pinned Chat Focus Helper (Chat bar is already locked at the TOP — never covered by keyboard!)
+      (function setupTopChatFocus() {
         const inputEl = document.getElementById('agent-chat-input');
-        const dockEl = document.getElementById('bottom-dock');
-        const dockWrap = dockEl ? dockEl.parentElement : null;
         const chipsRow = document.getElementById('agent-quick-chips-row');
-        if (!composer || !inputEl) return;
-
-        let baselineH = Math.max(window.innerHeight, document.documentElement.clientHeight || 0);
-        let isFocused = false;
-
-        function applyLift(open) {
-          const vv = window.visualViewport;
-          let kb = 0;
-          if (vv) {
-            if (vv.height > baselineH) baselineH = vv.height;
-            kb = Math.max(0, window.innerHeight - (vv.height + vv.offsetTop));
-          }
-          if (open) {
-            // Guaranteed above Samsung A55 keyboard (51.2% screen height) regardless of WebView IME inset reporting!
-            const liftPx = Math.max(Math.round(kb + 12), Math.round(baselineH * 0.525));
-            composer.style.setProperty('bottom', liftPx + 'px', 'important');
-            composer.style.setProperty('z-index', '95', 'important');
-            if (dockWrap) dockWrap.style.display = 'none';
-            if (chipsRow) chipsRow.style.display = 'none';
-            const feed = document.getElementById('agent-chat-feed');
-            if (feed) feed.style.paddingBottom = (liftPx + 96) + 'px';
-            requestAnimationFrame(() => window.scrollTo(0, document.body.scrollHeight));
-          } else {
-            composer.style.setProperty('bottom', 'calc(var(--safe-bottom, 0px) + 84px)', 'important');
-            composer.style.setProperty('z-index', '40', 'important');
-            if (dockWrap) dockWrap.style.display = '';
-            if (chipsRow) chipsRow.style.display = aiConfig.showChips === false ? 'none' : '';
-            const feed = document.getElementById('agent-chat-feed');
-            if (feed) feed.style.paddingBottom = '';
-          }
-        }
-
-        function onViewportChange() {
-          const vv = window.visualViewport;
-          const kb = vv ? Math.max(0, window.innerHeight - (vv.height + vv.offsetTop)) : 0;
-          applyLift(isFocused || document.activeElement === inputEl || kb > 100);
-        }
-
-        if (window.visualViewport) {
-          window.visualViewport.addEventListener('resize', onViewportChange);
-          window.visualViewport.addEventListener('scroll', onViewportChange);
-        }
-        window.addEventListener('resize', onViewportChange);
-        inputEl.addEventListener('touchstart', () => { isFocused = true; applyLift(true); }, { passive: true });
-        inputEl.addEventListener('pointerdown', () => { isFocused = true; applyLift(true); });
+        const feed = document.getElementById('agent-chat-feed');
+        if (!inputEl) return;
         inputEl.addEventListener('focus', () => {
-          isFocused = true;
-          applyLift(true);
-          setTimeout(() => applyLift(true), 120);
-          setTimeout(() => applyLift(true), 320);
+          if (chipsRow) chipsRow.style.display = 'none';
+          if (feed) feed.style.paddingBottom = '55vh';
+          setTimeout(() => window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' }), 120);
         });
         inputEl.addEventListener('blur', () => {
-          isFocused = false;
-          setTimeout(() => { if (document.activeElement !== inputEl) applyLift(false); }, 140);
+          setTimeout(() => {
+            if (document.activeElement !== inputEl) {
+              if (chipsRow) chipsRow.style.display = aiConfig.showChips === false ? 'none' : '';
+              if (feed) feed.style.paddingBottom = '';
+            }
+          }, 120);
         });
       })();
 
@@ -2873,45 +2866,6 @@
       lucide.createIcons();
     });
   </script>
-  <!-- Pinned Slim Model Switcher & Settings Pill (Fixed directly below Top Now Bar on Agent tab!) -->
-  <div id="agent-pinned-topbar" class="hidden fixed left-0 right-0 z-40 px-3 pointer-events-none" style="top: calc(var(--safe-top, 34px) + 66px);">
-    <div class="max-w-2xl mx-auto flex items-center justify-between gap-2 pointer-events-auto bg-white/92 dark:bg-slate-900/92 backdrop-blur-md rounded-full px-3 py-1.5 shadow-md border border-slate-200/85 dark:border-slate-700/85">
-      <button type="button" id="agent-quick-model-btn" title="Bấm để đổi nhanh chế độ AI" class="btn-spring flex items-center gap-2 min-w-0 px-2 py-1 rounded-full hover:bg-slate-100/80 dark:hover:bg-slate-800/80">
-        <span class="w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span>
-        <span id="ai-live-badge" class="text-xs font-extrabold text-slate-900 dark:text-white truncate">Antigravity Live ✓</span>
-        <span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-orange-500/15 text-orange-600 dark:text-orange-400 shrink-0">Đổi ▾</span>
-      </button>
-      <div class="flex items-center gap-1.5 shrink-0">
-        <span class="text-[10px] font-mono text-slate-400 pr-0.5">v3.4</span>
-        <button type="button" id="agent-sync-now-btn" title="Đồng bộ tin nhắn mới" class="btn-spring w-8 h-8 rounded-full bg-slate-100/90 dark:bg-slate-800 flex items-center justify-center text-slate-700 dark:text-slate-200">
-          <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-        </button>
-        <button type="button" id="agent-menu-btn" title="Tùy biến AI & Model" class="btn-spring w-8 h-8 rounded-full bg-slate-100/90 dark:bg-slate-800 flex items-center justify-center text-slate-800 dark:text-white font-black">
-          <i data-lucide="more-horizontal" class="w-4 h-4"></i>
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Sticky ChatGPT-style Floating Composer Bar (Viewport-Fixed directly ABOVE Bottom Dock) -->
-  <div id="agent-floating-composer" class="hidden fixed left-0 right-0 z-40 px-3 pointer-events-none" style="bottom: calc(var(--safe-bottom, 0px) + 84px);">
-    <div class="max-w-2xl mx-auto space-y-2 pointer-events-auto">
-      <div id="agent-quick-chips-row" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5">
-        <button type="button" data-cmd="Tổng kết tiến độ hôm nay" class="agent-quick-cmd btn-spring shrink-0 px-3 py-1.5 rounded-full bg-white/90 dark:bg-slate-800/90 backdrop-blur-md border border-slate-200/80 dark:border-slate-700/80 shadow-xs text-xs font-semibold text-slate-700 dark:text-slate-200">📊 Tiến độ</button>
-        <button type="button" data-cmd="Cộng 1h Tiếng Anh" class="agent-quick-cmd btn-spring shrink-0 px-3 py-1.5 rounded-full bg-white/90 dark:bg-slate-800/90 backdrop-blur-md border border-slate-200/80 dark:border-slate-700/80 shadow-xs text-xs font-semibold text-slate-700 dark:text-slate-200">➕ 1h Anh</button>
-        <button type="button" data-cmd="Ghi lỗi sai Tiếng Anh: Quên chia động từ số ít | Chủ ngữ ngôi 3 số ít thêm s/es" class="agent-quick-cmd btn-spring shrink-0 px-3 py-1.5 rounded-full bg-white/90 dark:bg-slate-800/90 backdrop-blur-md border border-slate-200/80 dark:border-slate-700/80 shadow-xs text-xs font-semibold text-slate-700 dark:text-slate-200">📝 Ghi lỗi sai</button>
-        <button type="button" data-cmd="Thêm việc: Luyện 20 câu đọc hiểu Empire" class="agent-quick-cmd btn-spring shrink-0 px-3 py-1.5 rounded-full bg-white/90 dark:bg-slate-800/90 backdrop-blur-md border border-slate-200/80 dark:border-slate-700/80 shadow-xs text-xs font-semibold text-slate-700 dark:text-slate-200">✅ Thêm việc</button>
-      </div>
-
-      <form id="agent-chat-form" class="bg-white/92 dark:bg-slate-900/92 backdrop-blur-xl rounded-[28px] p-1.5 pl-4 flex items-center gap-2 shadow-xl border border-slate-200/90 dark:border-slate-700/90">
-        <input id="agent-chat-input" type="text" required autocomplete="off" placeholder="Hỏi Study Agent bất cứ điều gì..." class="flex-1 min-w-0 bg-transparent text-sm sm:text-base text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none py-2" />
-        <button type="submit" aria-label="Gửi tin nhắn" class="btn-spring w-10 h-10 rounded-full accent-grad text-white flex items-center justify-center shrink-0 shadow-md">
-          <i data-lucide="arrow-up" class="w-5 h-5"></i>
-        </button>
-      </form>
-    </div>
-  </div>
-
   <!-- "..." Agent Settings: Gemini Pro / Antigravity Bridge + Built-in Tutor -->
   <div id="agent-menu-modal" class="hidden fixed inset-0 z-[120] flex items-end sm:items-center justify-center bg-slate-950/55 p-3 sm:p-5" style="padding-top: calc(var(--safe-top, 16px) + 12px); padding-bottom: calc(var(--safe-bottom, 0px) + 12px);">
     <div class="w-full max-w-lg max-h-[84dvh] overflow-y-auto rounded-[28px] bg-white dark:bg-slate-900 p-5 space-y-5 shadow-2xl border border-slate-200 dark:border-slate-700">
