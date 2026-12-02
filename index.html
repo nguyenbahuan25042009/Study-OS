@@ -746,34 +746,9 @@
     <!-- ==================== TAB 3: CHATBOT AI & ANTIGRAVITY (CHATGPT-STYLE) ==================== -->
     <section id="tab-agent" class="tab-view hidden">
       <div class="max-w-2xl mx-auto flex flex-col min-h-[calc(100dvh-230px)]">
-        <!-- Compact ChatGPT-style Top Bar -->
-        <div class="liquid-card rounded-full px-3.5 py-2 mb-3 flex items-center justify-between gap-2">
-          <div class="flex items-center gap-2.5 min-w-0">
-            <div class="w-9 h-9 rounded-full accent-grad text-white flex items-center justify-center shrink-0 shadow-sm">
-              <i data-lucide="sparkles" class="w-4 h-4"></i>
-            </div>
-            <div class="min-w-0">
-              <div class="flex items-center gap-1.5">
-                <h2 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white truncate">Study Agent</h2>
-                <span id="ai-live-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500 text-white shrink-0">Cloud AI ✓</span>
-              </div>
-              <p id="ai-subtitle-text" class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Gia sư AI 1-1 &amp; Đồng bộ Antigravity</p>
-            </div>
-          </div>
-          <div class="flex items-center gap-1.5 shrink-0">
-            <button type="button" id="agent-sync-now-btn" title="Đồng bộ tin nhắn mới" class="btn-spring w-9 h-9 rounded-full bg-white/75 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700/70 flex items-center justify-center text-slate-700 dark:text-slate-200">
-              <i data-lucide="refresh-cw" class="w-4 h-4"></i>
-            </button>
-            <button type="button" id="agent-menu-btn" title="Tùy biến AI & API" class="btn-spring w-9 h-9 rounded-full bg-white/75 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700/70 flex items-center justify-center text-slate-800 dark:text-white font-black">
-              <i data-lucide="more-horizontal" class="w-5 h-5"></i>
-            </button>
-          </div>
-        </div>
-
-        <!-- Airy Full-Width Chat Messages Stream -->
-        <div id="agent-chat-feed" class="flex-1 space-y-4 pb-48 px-1 overflow-y-auto"></div>
+        <!-- Airy Full-Width Chat Messages Stream (pt-16 clears the fixed slim Model Bar!) -->
+        <div id="agent-chat-feed" class="flex-1 space-y-4 pt-16 pb-48 px-1 overflow-y-auto"></div>
       </div>
-
     </section>
 
     <!-- ==================== TAB 4: GITHUB REPO & UNIFIED SYNC/BACKUP ==================== -->
@@ -1410,9 +1385,9 @@
         requestAnimationFrame(() => activeSec.classList.add(dirClass));
       }
       const composer = document.getElementById('agent-floating-composer');
-      if (composer) {
-        composer.classList.toggle('hidden', tabName !== 'agent');
-      }
+      if (composer) composer.classList.toggle('hidden', tabName !== 'agent');
+      const pinnedTop = document.getElementById('agent-pinned-topbar');
+      if (pinnedTop) pinnedTop.classList.toggle('hidden', tabName !== 'agent');
       if (tabName === 'agent') {
         setTimeout(() => { window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' }); }, 80);
       }
@@ -1965,7 +1940,7 @@
       const spec = PUBLIC_AI_MODELS[aiConfig.provider] || PUBLIC_AI_MODELS.antigravity;
       if (badge) {
         badge.textContent = spec.short;
-        badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500 text-white shrink-0';
+        badge.className = 'text-xs font-extrabold text-slate-900 dark:text-white truncate';
       }
     }
 
@@ -2526,64 +2501,83 @@
         renderChat();
       }
 
-      // Keyboard-aware Floating Chat Composer (Works on Android 15/16/17 Edge-to-Edge even when visualViewport doesn't shrink!)
+      // Bulletproof Keyboard Lift (Android 15/16/17 Samsung A55 — NEVER hidden behind keyboard!)
       (function setupKeyboardLift() {
         const composer = document.getElementById('agent-floating-composer');
         const inputEl = document.getElementById('agent-chat-input');
-        const dockNav = document.querySelector('nav.liquid-dock') || document.querySelector('.liquid-dock');
+        const dockEl = document.getElementById('bottom-dock');
+        const dockWrap = dockEl ? dockEl.parentElement : null;
         const chipsRow = document.getElementById('agent-quick-chips-row');
         if (!composer || !inputEl) return;
 
-        let baselineH = window.innerHeight;
+        let baselineH = Math.max(window.innerHeight, document.documentElement.clientHeight || 0);
         let isFocused = false;
 
-        function updateComposerPosition() {
+        function applyLift(open) {
           const vv = window.visualViewport;
           let kb = 0;
           if (vv) {
             if (vv.height > baselineH) baselineH = vv.height;
             kb = Math.max(0, window.innerHeight - (vv.height + vv.offsetTop));
-            if (kb < 40 && baselineH - vv.height > 120) {
-              kb = baselineH - vv.height;
-            }
           }
-          const active = isFocused || document.activeElement === inputEl;
-          if (kb > 80 || active) {
-            // If Android edge-to-edge doesn't report IME height (kb <= 80), lift to 52vh (just above Samsung A55 keyboard!)
-            const liftPx = kb > 80 ? Math.round(kb + 10) : Math.round(window.innerHeight * 0.525);
-            composer.style.transition = 'bottom 0.18s cubic-bezier(0.22, 1, 0.36, 1)';
-            composer.style.bottom = liftPx + 'px';
-            if (dockNav) dockNav.style.display = 'none';
+          if (open) {
+            // Guaranteed above Samsung A55 keyboard (51.2% screen height) regardless of WebView IME inset reporting!
+            const liftPx = Math.max(Math.round(kb + 12), Math.round(baselineH * 0.525));
+            composer.style.setProperty('bottom', liftPx + 'px', 'important');
+            composer.style.setProperty('z-index', '95', 'important');
+            if (dockWrap) dockWrap.style.display = 'none';
             if (chipsRow) chipsRow.style.display = 'none';
             const feed = document.getElementById('agent-chat-feed');
             if (feed) feed.style.paddingBottom = (liftPx + 96) + 'px';
             requestAnimationFrame(() => window.scrollTo(0, document.body.scrollHeight));
           } else {
-            composer.style.transition = 'bottom 0.18s cubic-bezier(0.22, 1, 0.36, 1)';
-            composer.style.bottom = 'calc(var(--safe-bottom, 0px) + 84px)';
-            if (dockNav) dockNav.style.display = '';
+            composer.style.setProperty('bottom', 'calc(var(--safe-bottom, 0px) + 84px)', 'important');
+            composer.style.setProperty('z-index', '40', 'important');
+            if (dockWrap) dockWrap.style.display = '';
             if (chipsRow) chipsRow.style.display = aiConfig.showChips === false ? 'none' : '';
             const feed = document.getElementById('agent-chat-feed');
             if (feed) feed.style.paddingBottom = '';
           }
         }
 
-        if (window.visualViewport) {
-          window.visualViewport.addEventListener('resize', updateComposerPosition);
-          window.visualViewport.addEventListener('scroll', updateComposerPosition);
+        function onViewportChange() {
+          const vv = window.visualViewport;
+          const kb = vv ? Math.max(0, window.innerHeight - (vv.height + vv.offsetTop)) : 0;
+          applyLift(isFocused || document.activeElement === inputEl || kb > 100);
         }
-        window.addEventListener('resize', updateComposerPosition);
+
+        if (window.visualViewport) {
+          window.visualViewport.addEventListener('resize', onViewportChange);
+          window.visualViewport.addEventListener('scroll', onViewportChange);
+        }
+        window.addEventListener('resize', onViewportChange);
+        inputEl.addEventListener('touchstart', () => { isFocused = true; applyLift(true); }, { passive: true });
+        inputEl.addEventListener('pointerdown', () => { isFocused = true; applyLift(true); });
         inputEl.addEventListener('focus', () => {
           isFocused = true;
-          updateComposerPosition();
-          setTimeout(updateComposerPosition, 120);
-          setTimeout(updateComposerPosition, 320);
+          applyLift(true);
+          setTimeout(() => applyLift(true), 120);
+          setTimeout(() => applyLift(true), 320);
         });
         inputEl.addEventListener('blur', () => {
           isFocused = false;
-          setTimeout(updateComposerPosition, 120);
+          setTimeout(() => { if (document.activeElement !== inputEl) applyLift(false); }, 140);
         });
       })();
+
+      // 1-tap quick model cycle button on the pinned slim bar!
+      const quickModelBtn = document.getElementById('agent-quick-model-btn');
+      if (quickModelBtn) {
+        quickModelBtn.addEventListener('click', () => {
+          const order = ['antigravity', 'tutor_en', 'cloud'];
+          const next = order[(order.indexOf(aiConfig.provider) + 1) % order.length];
+          aiConfig.provider = next;
+          saveStore('sos27_ai_v31', aiConfig);
+          updateAiBadge();
+          const spec = PUBLIC_AI_MODELS[next] || PUBLIC_AI_MODELS.antigravity;
+          showToast('Đã chuyển nhanh sang: ' + spec.label, 'green');
+        });
+      }
 
       document.getElementById('agent-chat-form').addEventListener('submit', e => {
         e.preventDefault();
@@ -2879,6 +2873,26 @@
       lucide.createIcons();
     });
   </script>
+  <!-- Pinned Slim Model Switcher & Settings Pill (Fixed directly below Top Now Bar on Agent tab!) -->
+  <div id="agent-pinned-topbar" class="hidden fixed left-0 right-0 z-40 px-3 pointer-events-none" style="top: calc(var(--safe-top, 34px) + 66px);">
+    <div class="max-w-2xl mx-auto flex items-center justify-between gap-2 pointer-events-auto bg-white/92 dark:bg-slate-900/92 backdrop-blur-md rounded-full px-3 py-1.5 shadow-md border border-slate-200/85 dark:border-slate-700/85">
+      <button type="button" id="agent-quick-model-btn" title="Bấm để đổi nhanh chế độ AI" class="btn-spring flex items-center gap-2 min-w-0 px-2 py-1 rounded-full hover:bg-slate-100/80 dark:hover:bg-slate-800/80">
+        <span class="w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span>
+        <span id="ai-live-badge" class="text-xs font-extrabold text-slate-900 dark:text-white truncate">Antigravity Live ✓</span>
+        <span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-orange-500/15 text-orange-600 dark:text-orange-400 shrink-0">Đổi ▾</span>
+      </button>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <span class="text-[10px] font-mono text-slate-400 pr-0.5">v3.4</span>
+        <button type="button" id="agent-sync-now-btn" title="Đồng bộ tin nhắn mới" class="btn-spring w-8 h-8 rounded-full bg-slate-100/90 dark:bg-slate-800 flex items-center justify-center text-slate-700 dark:text-slate-200">
+          <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+        </button>
+        <button type="button" id="agent-menu-btn" title="Tùy biến AI & Model" class="btn-spring w-8 h-8 rounded-full bg-slate-100/90 dark:bg-slate-800 flex items-center justify-center text-slate-800 dark:text-white font-black">
+          <i data-lucide="more-horizontal" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- Sticky ChatGPT-style Floating Composer Bar (Viewport-Fixed directly ABOVE Bottom Dock) -->
   <div id="agent-floating-composer" class="hidden fixed left-0 right-0 z-40 px-3 pointer-events-none" style="bottom: calc(var(--safe-bottom, 0px) + 84px);">
     <div class="max-w-2xl mx-auto space-y-2 pointer-events-auto">
