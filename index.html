@@ -1998,6 +1998,14 @@
       const nextTasks = tasks.filter(t => !t.done).slice(0, 3);
       const unresolvedErrors = errors.filter(e => !e.resolved);
 
+      if (low.includes('thứ mấy') || low.includes('ngày mấy') || low.includes('mấy giờ') || low.includes('ngày bao nhiêu')) {
+        const now = new Date();
+        const days = ['Chủ Nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
+        const dStr = `${days[now.getDay()]}, ngày ${String(now.getDate()).padStart(2,'0')}/${String(now.getMonth()+1).padStart(2,'0')}/${now.getFullYear()}`;
+        const tStr = `${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+        const focus = nextTasks[0] ? `\n🎯 Ca ưu tiên kế tiếp của Huân: **${nextTasks[0].label}**.` : '';
+        return `📅 Hôm nay là **${dStr}** (hiện tại **${tStr}**).${focus}`;
+      }
       if (low.includes('tiến độ') || low.includes('tổng kết') || low.includes('báo cáo') || low.includes('kiểm tra')) {
         const nextStr = nextTasks.map((t, i) => `${i + 1}. **${t.label}** (${t.due})`).join('\n');
         return `📊 **Tiến độ thực tế của Huân hiện tại:**\n- Tổng giờ tự học tuần này: **${totalH}h / 29.8h** (Tiếng Anh #1: **${hours.en}h/${TARGET_HOURS.en}h**, V-ACT: **${hours.vact}h/${TARGET_HOURS.vact}h**, THPTQG: **${hours.thpt}h/${TARGET_HOURS.thpt}h**).\n- Nhiệm vụ hoàn thành: **${doneCount}/${tasks.length}** nhiệm vụ.\n\n🎯 **3 ca ưu tiên tiếp theo của bạn:**\n${nextStr || 'Bạn đã hoàn thành toàn bộ nhiệm vụ tuần!'}`;
@@ -2511,6 +2519,65 @@
       document.getElementById('formula-search').addEventListener('input', e => renderFormulas(e.target.value));
 
       // Agent Studio interactions (3 Built-in Public Models: Google / ChatGPT / Claude)
+      // Clean any stale 'Đang xử lý...' bubbles left from interrupted sessions
+      if (Array.isArray(chatMessages) && chatMessages.some(m => m.text === 'Đang xử lý & đồng bộ GitHub...')) {
+        chatMessages = chatMessages.filter(m => m.text !== 'Đang xử lý & đồng bộ GitHub...');
+        saveStore('sos27_chat', chatMessages);
+        renderChat();
+      }
+
+      // Keyboard-aware Floating Chat Composer (Samsung A55 edge-to-edge visualViewport lift!)
+      (function setupKeyboardLift() {
+        const composer = document.getElementById('agent-floating-composer');
+        const inputEl = document.getElementById('agent-chat-input');
+        const dockNav = document.querySelector('nav.liquid-dock') || document.querySelector('.liquid-dock');
+        const chipsRow = document.getElementById('agent-quick-chips-row');
+        if (!composer || !inputEl) return;
+
+        let baselineH = window.innerHeight;
+        function updateComposerPosition() {
+          const vv = window.visualViewport;
+          const active = document.activeElement === inputEl;
+          let kb = 0;
+          if (vv) {
+            if (vv.height > baselineH) baselineH = vv.height;
+            kb = Math.max(0, window.innerHeight - (vv.height + vv.offsetTop));
+            if (kb < 40 && active && baselineH - vv.height > 120) {
+              kb = baselineH - vv.height;
+            }
+          }
+          const isOpen = kb > 80 || (active && window.innerHeight < baselineH - 120);
+          if (isOpen) {
+            const liftPx = kb > 80 ? Math.round(kb + 10) : 12;
+            composer.style.bottom = liftPx + 'px';
+            if (dockNav) dockNav.style.display = 'none';
+            if (chipsRow) chipsRow.style.display = 'none';
+            const feed = document.getElementById('agent-chat-feed');
+            if (feed) feed.style.paddingBottom = (liftPx + 96) + 'px';
+            requestAnimationFrame(() => window.scrollTo(0, document.body.scrollHeight));
+          } else {
+            composer.style.bottom = 'calc(var(--safe-bottom, 0px) + 84px)';
+            if (dockNav) dockNav.style.display = '';
+            if (chipsRow) chipsRow.style.display = aiConfig.showChips === false ? 'none' : '';
+            const feed = document.getElementById('agent-chat-feed');
+            if (feed) feed.style.paddingBottom = '';
+          }
+        }
+
+        if (window.visualViewport) {
+          window.visualViewport.addEventListener('resize', updateComposerPosition);
+          window.visualViewport.addEventListener('scroll', updateComposerPosition);
+        }
+        window.addEventListener('resize', updateComposerPosition);
+        inputEl.addEventListener('focus', () => {
+          setTimeout(updateComposerPosition, 80);
+          setTimeout(updateComposerPosition, 280);
+        });
+        inputEl.addEventListener('blur', () => {
+          setTimeout(updateComposerPosition, 120);
+        });
+      })();
+
       document.getElementById('agent-chat-form').addEventListener('submit', e => {
         e.preventDefault();
         const inp = document.getElementById('agent-chat-input');
