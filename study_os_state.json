@@ -1,6 +1,6 @@
 {
   "version": "2027.2-liquid-galaxy",
-  "exportedAt": "2026-12-03T00:30:53.952Z",
+  "exportedAt": "2026-12-03T00:31:17.948Z",
   "hours": {
     "en": 0,
     "vact": 0,
@@ -228,6 +228,11 @@
   ],
   "activityLog": [
     {
+      "time": "07:31",
+      "actor": "GitHub",
+      "text": "Commit thành công: study_os_state.json"
+    },
+    {
       "time": "07:30",
       "actor": "GitHub",
       "text": "Đồng bộ cây thư mục nguyenbahuan25042009/Study-OS (4 file)"
@@ -421,22 +426,9 @@
       "time": "19:56",
       "actor": "GitHub",
       "text": "Commit thành công: study_os_state.json"
-    },
-    {
-      "time": "19:56",
-      "actor": "GitHub",
-      "text": "Commit thành công: study_os_state.json"
     }
   ],
   "chatMessages": [
-    {
-      "role": "agent",
-      "text": "⚠️ Lỗi gọi Custom API (HTTP 401). Bạn kiểm tra lại Endpoint URL, API Key hoặc tên Model trong nút **...** nhé."
-    },
-    {
-      "role": "user",
-      "text": "Mấy h r"
-    },
     {
       "role": "agent",
       "text": "⚠️ Lỗi gọi Custom API (HTTP 0). Bạn kiểm tra lại Endpoint URL, API Key hoặc tên Model trong nút **...** nhé."
@@ -624,6 +616,14 @@
     {
       "role": "user",
       "text": "Hello bro"
+    },
+    {
+      "role": "agent",
+      "text": "Hello Huân 😄 Hôm nay muốn học môn nào hay cần mình hỗ trợ gì nè?"
+    },
+    {
+      "role": "user",
+      "text": "Mày còn sống ko"
     },
     {
       "role": "agent",
