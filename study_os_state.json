@@ -1,6 +1,6 @@
 {
   "version": "2027.2-liquid-galaxy",
-  "exportedAt": "2026-12-03T00:31:28.282Z",
+  "exportedAt": "2026-12-03T00:31:37.158Z",
   "hours": {
     "en": 0,
     "vact": 0,
@@ -238,6 +238,11 @@
       "text": "Commit thành công: study_os_state.json"
     },
     {
+      "time": "07:31",
+      "actor": "GitHub",
+      "text": "Commit thành công: study_os_state.json"
+    },
+    {
       "time": "07:30",
       "actor": "GitHub",
       "text": "Đồng bộ cây thư mục nguyenbahuan25042009/Study-OS (4 file)"
@@ -421,22 +426,9 @@
       "time": "19:56",
       "actor": "GitHub",
       "text": "Commit thành công: study_os_state.json"
-    },
-    {
-      "time": "19:56",
-      "actor": "GitHub",
-      "text": "Commit thành công: study_os_state.json"
     }
   ],
   "chatMessages": [
-    {
-      "role": "agent",
-      "text": "⚠️ Lỗi gọi Gemini API (HTTP 404). Bạn kiểm tra lại API Key hoặc tên Model trong nút **...** nhé."
-    },
-    {
-      "role": "user",
-      "text": "Mấy h rồi"
-    },
     {
       "role": "agent",
       "text": "⚠️ Lỗi gọi Gemini API (HTTP 404). Bạn kiểm tra lại API Key hoặc tên Model trong nút **...** nhé."
@@ -616,6 +608,14 @@
     {
       "role": "user",
       "text": "Mày còn sống ko"
+    },
+    {
+      "role": "agent",
+      "text": "Mình đã ghi nhận tin nhắn của Huân! Nếu bạn muốn mình **cập nhật tiến độ** (vd: *\"xong 1 tiếng TDKH\"*), **tự sắp xếp lại ca học** (vd: *\"hôm nay hơi mệt, xếp lại lịch nhẹ\"*), hay **ra đề khởi động**, cứ nhắn tự nhiên — mình sẽ tự động chỉnh trực tiếp trên bảng nhiệm vụ & Timer cho bạn."
+    },
+    {
+      "role": "user",
+      "text": "Chết r à"
     },
     {
       "role": "agent",
